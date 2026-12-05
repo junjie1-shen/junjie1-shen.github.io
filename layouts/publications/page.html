@@ -1,0 +1,32 @@
+{{/* The page of one publication: title, date and authors, links, picture, abstract, details. */}}
+{{ define "main" }}
+<div class="doc">
+  <article class="doc__main">
+    <h1 class="doc__title">{{ .Title }}</h1>
+    <p class="doc__meta">{{ .Date.Format "Jan 2, 2006" }}{{ with .Params.authors }} &middot; {{ delimit . ", " }}{{ end }}</p>
+    <div class="doc__links">{{ partial "pub-links.html" . }}</div>
+    {{ with .Resources.GetMatch "{featured,cover}*" }}
+      {{ $img := .Fit "1600x1600 webp" }}
+      <img class="featured-image" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+    {{ end }}
+
+    {{ with .Params.abstract }}
+      <h2 class="doc__label">Abstract</h2>
+      <p class="doc__abstract">{{ . }}</p>
+    {{ end }}
+
+    <dl class="doc__facts">
+      {{ with .Params.publication_type }}<dt>Type</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .Params.publication.name }}<dt>Publication</dt><dd><em>{{ . }}</em></dd>{{ end }}
+      {{ if .Params.open_access }}<dt>Status</dt><dd><span class="badge">Open access</span></dd>{{ end }}
+    </dl>
+
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+    {{ with .Params.tags }}
+      <ul class="doc__tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ end }}
+    {{ partial "page-nav.html" . }}
+  </article>
+</div>
+{{ end }}

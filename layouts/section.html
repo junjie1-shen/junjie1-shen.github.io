@@ -1,0 +1,15 @@
+{{/* The list page of a section (/research/, /publications/): the same cards or rows as on the
+     home page. */}}
+{{ define "main" }}
+<section class="home-block home-block--list">
+  {{ if eq .Section "publications" }}
+    <h1 class="block-title">{{ .Title }}</h1>
+    <div class="pub-rows">{{ range .RegularPages.ByDate.Reverse }}{{ partial "pub-row.html" . }}{{ end }}</div>
+  {{ else }}
+    <div class="block-inner">
+      <h1 class="block-title">{{ .Title }}</h1>
+      <div class="research-grid">{{ range .RegularPages.ByDate.Reverse }}{{ partial "research-card.html" . }}{{ end }}</div>
+    </div>
+  {{ end }}
+</section>
+{{ end }}

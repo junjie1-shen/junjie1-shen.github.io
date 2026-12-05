@@ -1,0 +1,9 @@
+{{/* Links of a publication: PDF (a link of type pdf in the front matter), Cite (the cite.bib
+     in its folder, shown in a dialog), Preprint (from the arXiv number). */}}
+{{ range .Params.links }}
+  {{ if eq .type "pdf" }}<a class="pub-link" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" "document-text" }}PDF</a>{{ end }}
+{{ end }}
+{{ with .Resources.GetMatch "cite.bib" }}
+  <button class="pub-link" type="button" data-bibtex="{{ .Content }}">{{ partial "icon.html" "clipboard" }}Cite</button>
+{{ end }}
+{{ with .Params.arxiv }}<a class="pub-link" href="https://arxiv.org/abs/{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "document-text" }}Preprint</a>{{ end }}

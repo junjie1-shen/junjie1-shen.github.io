@@ -1,0 +1,10 @@
+{{/* Publication list: one row per folder in content/publications/, newest first. The rows are
+     numbered [1], [2], ... in this order. */}}
+<section id="papers" class="home-block">
+  <h2 class="block-title">{{ .Params.papers.title }}</h2>
+  <div class="pub-rows">
+    {{ range (where site.RegularPages "Section" "publications").ByDate.Reverse }}
+      {{ partial "pub-row.html" . }}
+    {{ end }}
+  </div>
+</section>

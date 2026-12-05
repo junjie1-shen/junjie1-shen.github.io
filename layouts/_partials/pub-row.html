@@ -1,0 +1,26 @@
+{{/* One publication: picture on the left; number, title, authors, venue and links on the right.
+     Picture: featured.* in the publication's folder, shown whole. The author whose name is
+     that of data/me.yaml is set in bold. */}}
+{{ $me := hugo.Data.me }}
+{{ $mine := slice (printf "%s %s" $me.name.given $me.name.family) (printf "%s %s" $me.name.family $me.name.given) $me.name.display }}
+<article class="pub-row">
+  <a class="pub-row__thumb" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{ with .Resources.GetMatch "{featured,cover}*" }}
+      {{ $img := .Fit "640x640 webp" }}
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
+    {{ end }}
+  </a>
+  <div class="pub-row__body">
+    <h3 class="pub-row__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.authors }}
+      <p class="pub-row__authors">
+        {{- range $i, $name := . -}}
+          {{- if gt $i 0 }}, {{ end -}}
+          {{- if in $mine $name }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end -}}
+        {{- end -}}
+      </p>
+    {{ end }}
+    <p class="pub-row__venue">{{ with .Params.publication.name }}<em>{{ . }}</em>, {{ end }}{{ .Date.Format "2006" }}</p>
+    <div class="pub-row__links">{{ partial "pub-links.html" . }}</div>
+  </div>
+</article>

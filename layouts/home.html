@@ -1,0 +1,8 @@
+{{/* The home page: four blocks, one per screen. Their headings and texts are in
+     content/_index.md, the profile in data/me.yaml. */}}
+{{ define "main" }}
+  {{ partial "home/intro.html" . }}
+  {{ partial "home/research.html" . }}
+  {{ partial "home/model.html" . }}
+  {{ partial "home/papers.html" . }}
+{{ end }}

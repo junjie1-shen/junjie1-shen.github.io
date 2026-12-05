@@ -1,0 +1,639 @@
+/* The interactive model of the oscillating foil (layouts/_partials/home/model.html).
+   Its heading is a .block-title and its panels get their glass look from site.css. */
+.fd {
+  --fd-surface: #ffffff;
+  --fd-panel-border: #dadde3; /* grey */
+  --fd-text: #22304a;
+  --fd-text-2: rgb(15 23 42 / 0.62);
+  --fd-grid: rgb(15 23 42 / 0.09);
+  --fd-zero: rgb(15 23 42 / 0.35);
+  --fd-accent: #5878a6; /* slate blue */
+  /* Chart colours, chosen by the site owner: slate blue, coral, ink */
+  --fd-c-heave: #5878a6;
+  --fd-c-pitch: #f4a7ae;
+  --fd-c-total: #22304a;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  color: var(--fd-text);
+  text-align: left;
+}
+.dark .fd {
+  --fd-surface: #1c2638; /* the card tone of the night theme */
+  --fd-panel-border: rgb(167 199 231 / 0.16); /* light blue, faint */
+  --fd-text: #eef3f8; /* mist */
+  --fd-text-2: #a9b8cc;
+  --fd-grid: rgb(167 199 231 / 0.13);
+  --fd-zero: rgb(238 243 248 / 0.4);
+  --fd-accent: #a7c7e7; /* light blue */
+  /* On the dark surface: light blue for slate, coral as given, pale grey for ink */
+  --fd-c-heave: #a7c7e7;
+  --fd-c-pitch: #f4a7ae;
+  --fd-c-total: #e6eaf0;
+}
+
+.fd-header {
+  text-align: center;
+}
+.fd-header .block-title {
+  margin: 0;
+}
+.fd-lead {
+  margin: 0.75rem auto 0;
+  max-width: none; /* one line on a desktop screen; wraps on narrow ones */
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--fd-text-2);
+}
+.fd-lead p,
+.fd-foot p {
+  margin: 0;
+}
+.fd-banner {
+  margin: 1rem auto 0;
+  max-width: 44rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #f2a600;
+  background: rgb(242 166 0 / 0.12);
+  font-size: 0.9375rem;
+}
+
+.fd-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+  /* Inputs, then the cycle averages as a narrow column, then the wide column: the motion (with
+     room for the flow field) above the curves. */
+  grid-template-columns: 18.5rem 15rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "inputs table scene"
+    "inputs table chart";
+  align-items: stretch;
+}
+.fd-panel {
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+.fd-panel--inputs { grid-area: inputs; }
+.fd-panel--scene { grid-area: scene; display: flex; flex-direction: column; }
+.fd-panel--chart { grid-area: chart; }
+.fd-panel--table { grid-area: table; display: flex; flex-direction: column; }
+.fd-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fd-h {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fd-text-2);
+}
+.fd-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--fd-text-2);
+}
+
+/* Controls */
+.fd-control + .fd-control {
+  margin-top: 1rem;
+}
+.fd-control label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+.fd-control__name {
+  font-weight: 600;
+}
+.fd-control__sym {
+  font-size: 0.875rem;
+  color: var(--fd-text-2);
+}
+.fd-control__row {
+  margin-top: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.fd-control__row input[type="range"] {
+  flex: 1 1 0;
+  min-width: 0;
+  accent-color: var(--fd-accent);
+}
+.fd-control__num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.875rem;
+  color: var(--fd-text-2);
+}
+.fd-control__num input {
+  width: 4.6rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--fd-panel-border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--fd-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.fd-control__range {
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--fd-text-2);
+}
+.fd-presets {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fd-presets > span[data-fd] {
+  display: contents;
+}
+.fd-presets__label {
+  width: 100%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fd-text-2);
+}
+.fd-chip {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--fd-panel-border);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--fd-text);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.fd-chip:hover {
+  border-color: var(--fd-accent);
+  color: var(--fd-accent);
+}
+.fd-warn {
+  margin: 0.9rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.375rem;
+  background: rgb(236 70 71 / 0.12);
+  font-size: 0.8125rem;
+}
+
+/* Foil scene */
+.fd-scene {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fd-scene svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.fd-flow {
+  stroke: var(--fd-text-2);
+  stroke-width: 1.5;
+}
+.fd-flow-head {
+  fill: none;
+  stroke: var(--fd-text-2);
+  stroke-width: 1.5;
+}
+.fd-scene-label {
+  fill: var(--fd-text-2);
+  font-size: 19px;
+}
+/* The wake region of the scene, reserved for the flow field: outline, note, the two limits. */
+.fd-reserved {
+  fill: none;
+  stroke: var(--fd-text-2); /* dark grey, the grey of the note inside it (pale grey by night); coral and slate blue were tried and dropped */
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.fd-reserved-title,
+.fd-reserved-note,
+.fd-reserved-x {
+  fill: var(--fd-text-2);
+}
+.fd-reserved-title {
+  font-size: 21px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.fd-reserved-note {
+  font-size: 16px;
+  text-anchor: middle;
+}
+.fd-reserved-x {
+  font-size: 15px;
+}
+/* Colour bar of the vorticity under the scene */
+.fd-cbar rect {
+  stroke: var(--fd-text-2);
+  stroke-width: 0.6;
+}
+.fd-cbar text {
+  fill: var(--fd-text-2);
+  font-size: 21px;
+  text-anchor: middle;
+}
+.fd-cbar .fd-cbar-title {
+  font-size: 26px;
+  text-anchor: end;
+}
+.fd-midline {
+  stroke: var(--fd-grid);
+  stroke-width: 1;
+}
+.fd-extent {
+  stroke: var(--fd-zero);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.fd-pivot-path {
+  stroke: var(--fd-accent);
+  stroke-width: 1.5;
+  opacity: 0.35;
+}
+.fd-foil {
+  fill: var(--fd-accent);
+  fill-opacity: 0.2;
+  stroke: var(--fd-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.fd-pivot {
+  fill: var(--fd-accent);
+}
+
+/* Chart */
+.fd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  margin-bottom: 0.75rem;
+}
+.fd-legend__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fd-legend__name {
+  margin-right: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fd-text-2);
+}
+.fd-toggle {
+  position: relative;
+  cursor: pointer;
+}
+.fd-toggle input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.fd-toggle__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--fd-panel-border);
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  color: var(--fd-text-2);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.fd-toggle__pill .fd-swatch {
+  opacity: 0.35;
+}
+.fd-toggle input:checked + .fd-toggle__pill {
+  border-color: var(--fd-text-2);
+  background: rgb(127 127 127 / 0.08);
+  color: var(--fd-text);
+}
+.fd-toggle input:checked + .fd-toggle__pill .fd-swatch {
+  opacity: 1;
+}
+.fd-toggle input:focus-visible + .fd-toggle__pill {
+  outline: 2px solid var(--fd-accent);
+  outline-offset: 2px;
+}
+.fd-swatch {
+  width: 1.5rem;
+  height: 0;
+  border-top: 3px solid currentColor;
+  flex: none;
+}
+.fd-swatch--dash {
+  border-top-style: dashed;
+}
+.fd-chart-wrap {
+  position: relative;
+}
+.fd-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.fd-gridline {
+  stroke: var(--fd-grid);
+  stroke-width: 1;
+}
+.fd-zero {
+  stroke: var(--fd-zero);
+  stroke-width: 1;
+}
+.fd-tick,
+.fd-axis-title,
+.fd-direct {
+  fill: var(--fd-text-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.fd-direct {
+  fill: var(--fd-text);
+  font-size: 15px;
+}
+.fd-line {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fd-line--dash {
+  stroke-dasharray: 9 6;
+}
+.fd-line--extrap {
+  opacity: 0.4;
+}
+.fd-cursor {
+  stroke: var(--fd-accent);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+.fd-crosshair {
+  stroke: var(--fd-zero);
+  stroke-width: 1;
+}
+.fd-dot {
+  stroke: var(--fd-surface);
+  stroke-width: 2;
+}
+.fd-tip {
+  position: absolute;
+  top: 0.5rem;
+  z-index: 2;
+  min-width: 9.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--fd-panel-border);
+  border-radius: 0.5rem;
+  background: var(--fd-surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+  font-size: 0.8125rem;
+  pointer-events: none;
+}
+.fd-tip__head {
+  margin-bottom: 0.3rem;
+  color: var(--fd-text-2);
+}
+.fd-tip__row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fd-tip__row b {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.fd-empty {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fd-text-2);
+}
+.fd-empty[hidden],
+.fd-tip[hidden],
+.fd-banner[hidden],
+.fd-warn[hidden] {
+  display: none;
+}
+
+/* Cycle averages: a column of values, one under the other, spread over the height of the panel;
+   the note on the efficiency sits at the foot. Two columns on a phone (below). */
+.fd-stats {
+  margin: 0.25rem 0 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.fd-stat {
+  padding: 0.7rem 0;
+}
+.fd-stat + .fd-stat {
+  border-top: 1px solid var(--fd-panel-border);
+}
+.fd-panel--table .fd-note {
+  margin-top: 0.75rem;
+}
+.fd-stat dt {
+  font-size: 0.875rem;
+  color: var(--fd-text-2);
+  white-space: nowrap;
+}
+.fd-stat dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fd-stat--eta dd {
+  color: var(--fd-accent);
+}
+.fd-foot {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--fd-text-2);
+}
+.fd-foot a {
+  text-decoration: underline;
+}
+
+@media (max-width: 1199px) {
+  .fd-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "inputs table"
+      "scene  scene"
+      "chart  chart";
+  }
+}
+@media (max-width: 700px) {
+  .fd {
+    padding: 0 1rem;
+  }
+  .fd-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "inputs" "table" "scene" "chart";
+  }
+}
+@media (max-width: 700px) {
+  .fd-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+  .fd-stat + .fd-stat {
+    border-top: 0;
+  }
+}
+.fd-axis-title {
+  font-size: 16px;
+  font-style: italic;
+}
+.fd-control__sym i,
+.fd-note i {
+  font-style: italic;
+}
+
+/* Linked citation in a panel header */
+.fd-panel__head {
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  /* Same height in every panel, whether or not the head holds a button or a reference
+     mark, so the titles line up across panels. */
+  height: 2.25rem;
+}
+.fd-panel__head .fd-h {
+  margin-bottom: 0;
+}
+.fd-cite {
+  flex: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fd-accent);
+}
+.fd-cite:hover {
+  text-decoration: underline;
+}
+
+/* Markers that ride along the lines with the foil */
+.fd-marker {
+  fill: currentColor;
+  stroke: var(--fd-surface);
+  stroke-width: 2;
+}
+.fd-marker--ring {
+  fill: var(--fd-surface);
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+
+/* The headline line (total power) is heavier than the others */
+.fd-line--bold {
+  stroke-width: 4.4;
+}
+.fd-swatch--bold {
+  border-top-width: 5px;
+}
+
+/* ── Model error ─────────────────────────────────────────────────────────── */
+.fd-band {
+  opacity: 0.2;
+  stroke: none;
+}
+.fd-legend__group--error {
+  /* Sits at the right end of the first row, beside the forces; the power row follows. */
+  order: 1;
+  margin-left: auto;
+}
+.fd-legend__group--error ~ .fd-legend__group,
+.fd-legend__group:nth-child(2) {
+  order: 2;
+}
+.fd-swatch--band {
+  width: 1.25rem;
+  height: 0.7rem;
+  border-top: 0;
+  border-radius: 2px;
+  background: currentColor;
+  color: var(--fd-text-2);
+  opacity: 0.45;
+}
+.fd-toggle input:checked + .fd-toggle__pill .fd-swatch--band {
+  opacity: 0.6;
+}
+.fd-stat__pm {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fd-text-2);
+  white-space: nowrap;
+}
+
+/* Three-column layout: the two side panels are as tall as the wide column, which is taller than
+   their content. In both, the content stays together at the top with room between the items (the
+   sliders further apart than in the narrow layouts, the averages a little larger), and the last
+   item sits at the foot: the presets, the note on the efficiency. */
+@media (min-width: 1200px) {
+  .fd-panel--inputs {
+    display: flex;
+    flex-direction: column;
+  }
+  .fd-panel--inputs [data-fd="controls"] {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 0.75rem;
+  }
+  .fd-panel--inputs .fd-control + .fd-control {
+    margin-top: 0;
+  }
+  .fd-panel--inputs .fd-presets {
+    margin-top: auto;
+  }
+  .fd-stats {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+  }
+  .fd-stat {
+    padding: 1.05rem 0;
+  }
+  .fd-stat dd {
+    font-size: 1.625rem;
+  }
+  .fd-panel--table .fd-note {
+    margin-top: auto;
+  }
+}
+
+/* The labels drawn in the scene are not text to select: a drag across them turns the page. */
+.fd-scene text {
+  -webkit-user-select: none;
+  user-select: none;
+}

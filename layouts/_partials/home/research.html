@@ -1,0 +1,11 @@
+{{/* Research projects: one card per folder in content/research/, newest first (by `date`). */}}
+<section id="research" class="home-block">
+  <div class="block-inner">
+    <h2 class="block-title">{{ .Params.research.title }}</h2>
+    <div class="research-grid">
+      {{ range (where site.RegularPages "Section" "research").ByDate.Reverse }}
+        {{ partial "research-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>

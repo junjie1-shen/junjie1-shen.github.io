@@ -1,0 +1,7 @@
+{{/* site.js: light / dark, folded menu, cite dialog. paging.js: one block per screen, wheel, keys, drag.
+     On the home page also the model: coefficients, model, interface. */}}
+{{- $files := slice (resources.Get "js/site.js") (resources.Get "js/paging.js") -}}
+{{- if .IsHome }}{{ $files = $files | append (resources.Get "js/foil-coefficients.js") (resources.Get "js/foil-model.js") (resources.Get "js/foil-predictor.js") }}{{ end -}}
+{{- $name := cond .IsHome "js/home.js" "js/page.js" -}}
+{{- $js := $files | resources.Concat $name | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

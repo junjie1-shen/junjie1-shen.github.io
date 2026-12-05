@@ -1,0 +1,32 @@
+# The profile shown at the top of the home page and under each research page.
+name:
+  display: SHEN, Junjie
+  given: Junjie
+  family: Shen
+  alternate: '沈俊劼'
+role: PhD Student
+bio: |
+  I am a PhD student working with Prof. Jennifer Franck at UW–Madison.
+  My research combines computational fluid dynamics and machine learning
+  to understand, predict, and optimize the performance of oscillating
+  hydrofoil turbines for marine energy harvesting.
+
+# The first one gets a line of its own.
+affiliations:
+  - name: Computational Flow Physics and Modeling Lab
+    url: https://cfd.engr.wisc.edu/
+  - name: Department of Mechanical Engineering
+  - name: University of Wisconsin–Madison
+
+# Icons beside the name. icon: a name from layouts/_partials/icon.html
+links:
+  - icon: envelope
+    url: mailto:jshen89@wisc.edu
+    label: E-mail Me
+
+interests:
+  - Computational Fluid Dynamics
+  - Vortex Dynamics
+  - Machine Learning for Fluids
+  - Oscillating Hydrofoil Turbines
+  - Marine Energy

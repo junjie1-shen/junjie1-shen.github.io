@@ -1,0 +1,29 @@
+{{/* One research card. From the page's front matter: title, summary, card_tags (filled tags),
+     results (pale chips), links. Cover: featured.* in the page's folder, a 3:2 picture of which
+     the card shows the middle band under a dark gradient. */}}
+<article class="research-card">
+  <div class="research-card__cover">
+    {{ with .Resources.GetMatch "{featured,cover}*" }}
+      {{ $img := .Fill "600x400 Center webp" }}
+      <img src="{{ $img.RelPermalink }}" width="600" height="400" alt="" loading="lazy">
+    {{ end }}
+  </div>
+  <div class="research-card__body">
+    <h3 class="research-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.summary }}<p class="research-card__summary">{{ . }}</p>{{ end }}
+    {{ with .Params.card_tags }}
+      <div class="research-card__tags">{{ range . }}<span class="research-card__tag">{{ . }}</span>{{ end }}</div>
+    {{ end }}
+    {{ with .Params.results }}
+      <div class="research-card__outputs">{{ range . }}<span>{{ . }}</span>{{ end }}</div>
+    {{ end }}
+    {{ with .Params.links }}
+      <div class="research-card__links">
+        {{ range . }}
+          {{ $external := hasPrefix .url "http" }}
+          <a href="{{ partial "href.html" .url }}" {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ with .icon }}{{ partial "icon.html" . }}{{ end }}<span>{{ .label }}</span></a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</article>

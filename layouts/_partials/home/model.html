@@ -1,0 +1,64 @@
+{{/*
+  The interactive model of the oscillating foil.
+    Model (closed form, of the paper): assets/js/foil-model.js
+    Coefficients (generated):          assets/js/foil-coefficients.js, see tools/make_foil_coefficients.js
+    Interface:                         assets/js/foil-predictor.js
+    Styles:                            assets/css/foil-predictor.css
+  Heading, text and reference mark: `model` in content/_index.md.
+  The model-error display (tools/make_foil_error.py) is not part of this site: its data file is
+  not shipped.
+*/}}
+{{ $m := .Params.model }}
+{{ $cite := $m.cite }}
+<section id="model" class="home-block">
+  <div class="fd" data-foil-demo>
+    <header class="fd-header">
+      {{ with $m.title }}<h2 class="block-title">{{ . }}</h2>{{ end }}
+      {{ with $m.text }}<div class="fd-lead"><p>{{ . }}</p></div>{{ end }}
+      <p class="fd-banner" data-fd="placeholder" hidden>
+        <strong>Layout preview.</strong> The curves on this page come from a placeholder formula, not from the published model. Do not use these numbers.
+      </p>
+    </header>
+
+    <div class="fd-grid">
+      <section class="fd-panel fd-panel--inputs" aria-label="Inputs">
+        <div class="fd-panel__head">
+          <h2 class="fd-h">Kinematics</h2>
+        </div>
+        <div data-fd="controls"></div>
+        <div class="fd-presets"><span class="fd-presets__label">Presets</span><span data-fd="presets"></span></div>
+        <p class="fd-warn" data-fd="range" hidden>Outside the training range: the result is an extrapolation.</p>
+      </section>
+
+      <section class="fd-panel fd-panel--scene" aria-label="Foil motion">
+        <div class="fd-panel__head">
+          <h2 class="fd-h">Motion</h2>
+          <button type="button" class="fd-chip" data-fd-play aria-pressed="true">Pause</button>
+        </div>
+        <div class="fd-scene" data-fd="scene"></div>
+      </section>
+
+      <section class="fd-panel fd-panel--chart" aria-label="Instantaneous coefficients">
+        <div class="fd-panel__head">
+          <h2 class="fd-h">Instantaneous coefficients over one cycle</h2>
+          {{ with $cite }}<a class="fd-cite" href="{{ partial "href.html" .url }}" aria-label="Reference {{ .text }}, see the publication list">{{ .text }}</a>{{ end }}
+        </div>
+        <div class="fd-legend" data-fd="legend"></div>
+        <div class="fd-chart-wrap">
+          <div class="fd-chart" data-fd="chart"></div>
+          <div class="fd-tip" data-fd="tip" hidden></div>
+          <p class="fd-empty" data-fd="empty" hidden>Tick a coefficient above to plot it.</p>
+        </div>
+      </section>
+
+      <section class="fd-panel fd-panel--table" aria-label="Cycle-averaged values">
+        <div class="fd-panel__head">
+          <h2 class="fd-h">Cycle averages</h2>
+          {{ with $cite }}<a class="fd-cite" href="{{ partial "href.html" .url }}" aria-label="Reference {{ .text }}, see the publication list">{{ .text }}</a>{{ end }}
+        </div>
+        <dl class="fd-stats" data-fd="table"></dl>
+        <p class="fd-note">&eta; = mean C<sub>P,total</sub> divided by the tip-to-tip excursion of the foil, in chords.</p>
+      </section>
+    </div>
+  </div>
+</section>

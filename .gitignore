@@ -1,0 +1,14 @@
+# What Hugo builds
+/public/
+/resources/
+.hugo_build.lock
+
+# Editors and the operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Scripts that only run on the research machine, against data that is not public. They stay in
+# the folder for the owner's use and are not part of the public repository.
+/tools/make_foil_error.py
+/tools/make_power_cover.py

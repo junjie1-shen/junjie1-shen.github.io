@@ -1,0 +1,19 @@
+{{/* The author, under a research page: portrait, name, role, bio, links. From data/me.yaml. */}}
+{{ $me := hugo.Data.me }}
+<div class="author-box">
+  {{ with resources.Get "media/me.jpeg" }}
+    {{ $img := .Fill "192x192 Center webp" }}
+    <img class="author-box__avatar" src="{{ $img.RelPermalink }}" width="96" height="96" alt="">
+  {{ end }}
+  <div>
+    <p class="author-box__label">Authors</p>
+    <p class="author-box__name">{{ $me.name.display }}</p>
+    {{ with $me.role }}<p class="author-box__role">{{ . }}</p>{{ end }}
+    {{ with $me.bio }}<p class="author-box__bio">{{ . }}</p>{{ end }}
+    {{ with $me.links }}
+      <p class="author-box__links">
+        {{ range . }}<a href="{{ .url | safeURL }}" aria-label="{{ .label | default .icon }}" title="{{ .label }}">{{ partial "icon.html" .icon }}</a>{{ end }}
+      </p>
+    {{ end }}
+  </div>
+</div>

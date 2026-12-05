@@ -1,0 +1,35 @@
+{{- $title := site.Title -}}
+{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end -}}
+{{- $description := .Params.summary | default .Summary | default site.Params.description | plainify -}}
+{{- if .IsHome }}{{ $description = site.Params.description }}{{ end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with resources.Get "media/me.jpeg" }}{{ $og := .Fill "600x600 Center jpg" }}
+<meta property="og:image" content="{{ $og.Permalink }}">
+<link rel="icon" href="{{ (.Fill "64x64 Center png").RelPermalink }}">
+{{- end }}
+
+{{/* Light or dark before the first paint: the visitor's own choice if there is one, otherwise
+     the device's setting. The rest of the logic is assets/js/theme.js. */}}
+<script>
+  (function () {
+    var stored = null;
+    try { stored = localStorage.getItem('color-theme'); } catch (e) {}
+    var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+
+{{/* Styles: the page shell and the site's own rules always, the model's only on the home page. */}}
+{{- $files := slice (resources.Get "css/base.css") (resources.Get "css/site.css") -}}
+{{- if .IsHome }}{{ $files = $files | append (resources.Get "css/foil-predictor.css") }}{{ end -}}
+{{- $name := cond .IsHome "css/home.css" "css/page.css" -}}
+{{- $css := $files | resources.Concat $name | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

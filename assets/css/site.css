@@ -1,0 +1,682 @@
+/*
+ * The home page: background picture, the blocks (introduction, research cards, publication
+ * list), their glass look, and the one-block-per-screen layout. The colours are the variables
+ * of base.css. The model block has its own file, foil-predictor.css.
+ */
+
+/* ── Background ──────────────────────────────────────────────────────────────────────────
+   A Kelvin-Helmholtz shear layer, peach above and sky below by day, dusk rose and deep blue by
+   night. The two pictures are made by tools/make_kh_background.js; only the one of the current
+   mode shows. */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.site-bg--night,
+.dark .site-bg--day {
+  display: none;
+}
+.dark .site-bg--night {
+  display: block;
+}
+
+/* ── Blocks of the home page ─────────────────────────────────────────────────────────── */
+.home-block {
+  padding: 6rem 0;
+}
+.home-block--intro {
+  padding: 3.5rem 0 3rem;
+}
+.home-block--list {
+  padding: 3.5rem 0 2rem;
+}
+.block-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+/* The headings of the blocks are peers: one face, size, colour and spacing. */
+.block-title {
+  margin: 0 0 3rem;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  text-align: center;
+  color: var(--site-ink);
+}
+@media (min-width: 640px) {
+  .block-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+.dark .block-title {
+  color: #fff;
+}
+
+/* ── Introduction ────────────────────────────────────────────────────────────────────────
+   Portrait, then name, role, affiliations and bio, then the research interests in a column on
+   the right. On medium screens the interests move under the text; on a phone everything is
+   stacked and centred. */
+.intro-card {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 20.5rem;
+  column-gap: 2.25rem;
+  row-gap: 1.5rem;
+  align-items: start;
+  text-align: left;
+}
+.intro-card__avatar {
+  width: 16.75rem; /* the height of the text block beside it */
+  height: 16.75rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+}
+.dark .intro-card__avatar {
+  border-color: rgb(255 255 255 / 0.15);
+}
+.intro-card__body {
+  min-width: 0;
+}
+/* Name row: the name, the name in Chinese, then the link icons on the same bottom line. */
+.intro-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+.intro-card__name {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--site-ink);
+}
+.intro-card__alt {
+  margin-left: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: rgb(15 23 42 / 0.55);
+}
+.intro-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-self: baseline;
+}
+.intro-card__links a {
+  position: relative;
+  top: 0.42rem; /* the envelope has empty space under it, and the Chinese glyphs dip below the baseline */
+  color: rgb(15 23 42 / 0.45);
+  transition: color 0.2s ease;
+}
+.intro-card__links .icon {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.intro-card__role {
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--site-slate);
+}
+.intro-card__meta {
+  margin-top: 0.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgb(15 23 42 / 0.7);
+}
+.intro-card__aff {
+  white-space: nowrap;
+}
+.intro-card__aff:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.5rem;
+  opacity: 0.5;
+}
+/* The first affiliation (the lab) has a line of its own. */
+.intro-card__aff:first-child {
+  flex-basis: 100%;
+}
+.intro-card__aff:first-child::after {
+  content: none;
+}
+.intro-card__meta a {
+  text-decoration: underline;
+  text-decoration-color: rgb(15 23 42 / 0.25);
+  text-underline-offset: 3px;
+}
+.intro-card__meta a:hover,
+.intro-card__links a:hover {
+  color: var(--site-slate);
+  text-decoration-color: currentColor;
+}
+.intro-card__bio {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--site-ink);
+}
+.intro-card__bio p + p {
+  margin-top: 0.75rem;
+}
+.intro-card__side {
+  align-self: stretch;
+  padding-left: 2.25rem;
+  border-left: 1px solid rgb(34 48 74 / 0.15);
+}
+.intro-card__label {
+  margin-bottom: 0.8rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(15 23 42 / 0.55);
+}
+.intro-card__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.intro-card__tags li {
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--site-slate);
+  background: rgb(255 255 255 / 0.7);
+  border: 1px solid var(--site-light-blue);
+}
+.dark .intro-card__name,
+.dark .intro-card__bio {
+  color: #f8fafc;
+}
+.dark .intro-card__alt,
+.dark .intro-card__label {
+  color: rgb(248 250 252 / 0.55);
+}
+.dark .intro-card__meta {
+  color: rgb(248 250 252 / 0.7);
+}
+.dark .intro-card__meta a {
+  text-decoration-color: rgb(248 250 252 / 0.3);
+}
+.dark .intro-card__role,
+.dark .intro-card__meta a:hover,
+.dark .intro-card__links a:hover {
+  color: var(--site-light-blue);
+}
+.dark .intro-card__links a {
+  color: rgb(248 250 252 / 0.5);
+}
+.dark .intro-card__side {
+  border-left-color: rgb(255 255 255 / 0.15);
+}
+.dark .intro-card__tags li {
+  color: var(--site-sky);
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(167 199 231 / 0.4);
+}
+@media (max-width: 1199px) {
+  .intro-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .intro-card__avatar {
+    width: 13rem;
+    height: 13rem;
+  }
+  .intro-card__side {
+    grid-column: 2;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 640px) {
+  .intro-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 1.25rem;
+    text-align: center;
+  }
+  .intro-card__avatar {
+    width: 8rem;
+    height: 8rem;
+  }
+  .intro-card__head {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .intro-card__name {
+    font-size: 1.875rem;
+  }
+  .intro-card__alt {
+    display: block;
+    margin: 0.35rem 0 0;
+  }
+  .intro-card__links {
+    align-self: center;
+    justify-content: center;
+  }
+  .intro-card__links a {
+    top: 0;
+    padding: 0.25rem;
+  }
+  .intro-card__links .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .intro-card__meta {
+    flex-direction: column;
+    align-items: center;
+  }
+  .intro-card__aff {
+    white-space: normal;
+  }
+  .intro-card__aff:not(:last-child)::after {
+    content: none;
+  }
+  .intro-card__side {
+    grid-column: 1;
+    text-align: center;
+  }
+  .intro-card__tags {
+    justify-content: center;
+  }
+}
+
+/* ── Glass ───────────────────────────────────────────────────────────────────────────────
+   The research cards, the panels of the model and the publication rows are frosted glass over
+   the page picture, by day and by night, with the site's corner radius. (Markers and the
+   tooltip of the chart keep a solid colour, --fd-surface.) */
+.research-card,
+.fd-panel,
+.pub-row {
+  border-radius: var(--site-radius);
+  background: rgb(255 255 255 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 6px 24px rgb(34 48 74 / 0.06);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.research-card:hover,
+.pub-row:hover {
+  background: rgb(255 255 255 / 0.66);
+}
+.dark .research-card,
+.dark .fd-panel,
+.dark .pub-row {
+  box-shadow: none;
+}
+.dark .research-card {
+  background: rgb(255 255 255 / 0.03);
+  border-color: rgb(255 255 255 / 0.08);
+}
+.dark .research-card:hover {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(88 120 166 / 0.5);
+  box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.3);
+}
+.dark .fd-panel {
+  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(167 199 231 / 0.16);
+}
+.dark .pub-row {
+  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(255 255 255 / 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.dark .pub-row:hover {
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+/* ── Research cards ──────────────────────────────────────────────────────────────────────
+   Cover picture under a dark gradient, title, summary, a row of filled tags (the kind of
+   work), a row of pale chips (what came out of it), and the links at the foot. The whole card
+   is a link to the project's page. */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+@media (max-width: 1023px) {
+  .research-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .research-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.research-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease, border-color 0.3s ease;
+}
+.research-card:hover {
+  transform: translateY(-4px);
+}
+.research-card__cover {
+  position: relative;
+  height: 12rem;
+  overflow: hidden;
+  background: #fff;
+}
+.research-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.research-card:hover .research-card__cover img {
+  transform: scale(1.1);
+}
+.research-card__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(17 24 39 / 0.9), rgb(17 24 39 / 0.2) 50%, transparent);
+}
+.research-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+.research-card__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: #111827;
+  transition: color 0.15s ease;
+}
+.research-card:hover .research-card__title {
+  color: var(--site-slate);
+}
+/* The title's link covers the card. */
+.research-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.research-card__summary {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.research-card__tags,
+.research-card__outputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.research-card__tags {
+  margin-bottom: 0.5rem;
+}
+.research-card__outputs {
+  margin-bottom: 1rem;
+}
+.research-card__tag,
+.research-card__outputs span {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.research-card__tag {
+  color: #fff;
+  background: var(--site-slate);
+  border: 1px solid var(--site-slate);
+}
+.research-card__outputs span {
+  color: #466084;
+  background: #eef1f6;
+  border: 1px solid #dde4ed;
+}
+.research-card__links {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.research-card__links a {
+  position: relative; /* above the title's link */
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.research-card__links a:hover {
+  color: var(--site-slate);
+}
+.research-card__links .icon {
+  width: 1rem;
+  height: 1rem;
+}
+.dark .research-card__cover {
+  background: #e5e5e5;
+}
+.dark .research-card__title {
+  color: #fff;
+}
+.dark .research-card:hover .research-card__title,
+.dark .research-card__links a:hover {
+  color: #bcc9db;
+}
+.dark .research-card__tag {
+  color: var(--site-ink);
+  background: var(--site-light-blue);
+  border-color: var(--site-light-blue);
+}
+.dark .research-card__outputs span {
+  color: #cdd7e4;
+  background: rgb(88 120 166 / 0.1);
+  border-color: rgb(88 120 166 / 0.2);
+}
+.dark .research-card__links {
+  border-top-color: rgb(255 255 255 / 0.05);
+}
+
+/* ── Publication list ────────────────────────────────────────────────────────────────────
+   One row per publication, numbered [1], [2], ... in the order shown. */
+.pub-rows {
+  counter-reset: pub;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.pub-row {
+  counter-increment: pub;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+  text-align: left;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.pub-row__thumb {
+  flex: 0 0 13.5rem;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(0 0 0 / 0.06);
+  background: #fff;
+}
+.pub-row__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pub-row__body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pub-row__title {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.pub-row__title::before {
+  content: "[" counter(pub) "] ";
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-slate);
+}
+.pub-row__title a:hover {
+  text-decoration: underline;
+}
+.pub-row__authors {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: rgb(0 0 0 / 0.75);
+}
+.pub-row__authors strong {
+  font-weight: 700;
+  color: rgb(0 0 0 / 0.9);
+}
+.pub-row__venue {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  color: rgb(0 0 0 / 0.6);
+}
+.pub-row__links {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.9rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.dark .pub-row__title::before {
+  color: var(--site-light-blue);
+}
+.dark .pub-row__authors {
+  color: rgb(255 255 255 / 0.75);
+}
+.dark .pub-row__authors strong {
+  color: rgb(255 255 255 / 0.95);
+}
+.dark .pub-row__venue {
+  color: rgb(255 255 255 / 0.6);
+}
+@media (max-width: 640px) {
+  .pub-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .pub-row__thumb {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ── One block per screen ────────────────────────────────────────────────────────────────
+   In any window at least 560 px high (narrow ones included; only a very low window, a phone on
+   its side, keeps the ordinary page) the window is a column: the menu bar, the page body, the
+   footer. Only the body scrolls, so the bar and the footer are always in view and nothing
+   passes under them. On the home page each block is at least as tall as the body and the
+   scroll snaps from block to block; a block taller than the body scrolls through its own
+   content first, then the next block comes in. The moves themselves are assets/js/paging.js. */
+@media (min-height: 560px) {
+  html,
+  body.page-wrapper {
+    height: 100%;
+  }
+  body.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .page-header {
+    position: static;
+    flex: 0 0 auto;
+    padding-bottom: 0.75rem;
+  }
+  .page-body {
+    position: relative; /* the blocks' offsets are measured from it (paging.js) */
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    outline: none;
+    /* Content fades out over the last few pixels at the top and bottom edge instead of being
+       cut by a hard line where it leaves the body. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    scrollbar-width: none; /* no scroll bar: the wheel, the keys, a drag and the menu move the page */
+  }
+  .page-body::-webkit-scrollbar {
+    display: none;
+  }
+  /* While the page glides from block to block or follows a drag, the snapping and the browser's
+     own smooth scroll are off, or they would pull against it. */
+  .page-body.is-paging,
+  .page-body.is-dragging {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+  .page-body.is-dragging {
+    cursor: grabbing;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .page-footer {
+    flex: 0 0 auto;
+  }
+  .page-footer > footer {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+  .page-body > section.home-block {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .page-body > section.home-block--list {
+    justify-content: flex-start;
+  }
+}

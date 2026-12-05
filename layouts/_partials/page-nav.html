@@ -1,0 +1,8 @@
+{{/* Links to the neighbouring pages of the same section: the newer one on the left, the older
+     one on the right. */}}
+{{ if or .NextInSection .PrevInSection }}
+<nav class="page-nav" aria-label="Other pages">
+  <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ partial "icon.html" "arrow-left" }}{{ .Title }}</a>{{ end }}</span>
+  <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }}{{ partial "icon.html" "arrow-right" }}</a>{{ end }}</span>
+</nav>
+{{ end }}

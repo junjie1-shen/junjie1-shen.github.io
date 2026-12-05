@@ -1,0 +1,8 @@
+{{/* Full-page background: the Kelvin-Helmholtz picture made by tools/make_kh_background.js, by
+     day and by night. Which one shows: .site-bg in assets/css/site.css. */}}
+{{ range $mode, $file := dict "day" "media/site-background.png" "night" "media/site-background-dark.png" }}
+  {{ with resources.Get $file }}
+    {{ $img := .Process "webp q88" }}
+    <div class="site-bg site-bg--{{ $mode }}" style="background-image: url('{{ $img.RelPermalink }}')" aria-hidden="true"></div>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,33 @@
+{{/* A page of its own, such as a research project: title, links, cover picture, text, author,
+     neighbouring pages; on wide screens the list of headings on the right. */}}
+{{ define "main" }}
+<div class="doc">
+  <article class="doc__main">
+    <h1 class="doc__title">{{ .Title }}</h1>
+    {{ with .Params.links }}
+      <div class="doc__links">
+        {{ range . }}
+          {{ $external := hasPrefix .url "http" }}
+          <a class="pub-link" href="{{ partial "href.html" .url }}" {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ with .icon }}{{ partial "icon.html" . }}{{ end }}{{ .label }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ with .Resources.GetMatch "{featured,cover}*" }}
+      {{ $img := .Fit "1600x1600 webp" }}
+      <img class="featured-image" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ partial "author-box.html" . }}
+    {{ partial "page-nav.html" . }}
+  </article>
+  {{ with .Fragments.Headings }}
+    {{ $top := index . 0 }}
+    {{ with $top.Headings }}
+    <aside class="doc__toc">
+      <p>On this page</p>
+      <ul>{{ range . }}<li><a href="#{{ .ID }}">{{ .Title }}</a></li>{{ end }}</ul>
+    </aside>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

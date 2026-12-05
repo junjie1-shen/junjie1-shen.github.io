@@ -1,0 +1,25 @@
+{{/* The menu bar: site name, the links of menus.main (hugo.yaml), the light / dark switch.
+     Below 1024 px the links fold into a menu opened by the button on the right. */}}
+<div class="page-header">
+  <header id="site-header" class="header">
+    <nav class="navbar" aria-label="Main">
+      <a class="navbar-brand" href="{{ "" | relURL }}">{{ site.Title }}</a>
+      <input id="nav-toggle" type="checkbox" hidden>
+      <ul id="nav-menu" class="navbar-nav">
+        {{- range site.Menus.main }}
+        <li><a class="nav-link" href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+      <div class="navbar-tools">
+        <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+          <span class="theme-toggle__moon">{{ partial "icon.html" "moon" }}</span>
+          <span class="theme-toggle__sun">{{ partial "icon.html" "sun" }}</span>
+        </button>
+        <label for="nav-toggle" class="navbar-burger" aria-label="Menu">
+          <span class="navbar-burger__open">{{ partial "icon.html" "bars" }}</span>
+          <span class="navbar-burger__close">{{ partial "icon.html" "x" }}</span>
+        </label>
+      </div>
+    </nav>
+  </header>
+</div>

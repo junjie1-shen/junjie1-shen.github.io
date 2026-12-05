@@ -1,0 +1,51 @@
+# Site configuration. Plain Hugo: no theme, no Node. Templates are in layouts/, styles in
+# assets/css/, scripts in assets/js/. Build with `hugo`, preview with `hugo server`.
+#
+# baseURL: the address the site is published at (the repository fireflies007.github.io).
+baseURL: 'https://fireflies007.github.io/'
+title: 'SHEN, Junjie'
+locale: en-us
+defaultContentLanguage: en
+enableRobotsTXT: true
+
+params:
+  # Shown to search engines and when the page is shared.
+  description: >-
+    Junjie Shen, PhD student at UW-Madison: computational fluid dynamics and machine learning
+    for oscillating hydrofoil turbines.
+  # Name in the footer line.
+  copyright_name: Junjie Shen
+
+# Links of the menu bar. `/#research` jumps to the block of the home page with that id.
+menus:
+  main:
+    - name: Home
+      pageRef: /
+      weight: 10
+    - name: Research
+      url: /#research
+      weight: 20
+    - name: Model
+      url: /#model
+      weight: 25
+    - name: Publications
+      url: /#papers
+      weight: 30
+
+# No tag or category pages, no feeds: the site is a home page plus a few detail pages.
+disableKinds: [taxonomy, term, rss]
+
+imaging:
+  resampleFilter: lanczos
+  quality: 90
+  # centre: a "smart" crop cuts a cover down to about 90 % of its area and pushes the figure
+  # off the edge of the card
+  anchor: center
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true # HTML comments and inline HTML in the Markdown pages
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3

@@ -1,0 +1,11 @@
+{{- /*
+  The address to put in a link, from one written in the content or the configuration.
+  A full address (https://..., mailto:...) is kept. An address inside the site, written from the
+  site's root ("/#model", "/research/"), is made to work wherever the site is published, also
+  under a sub-path such as https://user.github.io/repository/.
+*/ -}}
+{{- $url := printf "%v" . -}}
+{{- if not (or (strings.Contains $url "://") (hasPrefix $url "mailto:") (hasPrefix $url "#")) -}}
+  {{- $url = $url | strings.TrimPrefix "/" | relURL -}}
+{{- end -}}
+{{- return $url -}}

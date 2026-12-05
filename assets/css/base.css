@@ -1,0 +1,586 @@
+/*
+ * The page shell: colours, type, menu bar, footer, and the pages that are not the home page
+ * (a research project, a publication). The home page's blocks are in site.css, the model's
+ * styles in foil-predictor.css.
+ */
+
+/* ── Colours and type ────────────────────────────────────────────────────────────────────
+   The "sea salt coral" swatches, used as given: mist #F7FAFC, light blue #A7C7E7,
+   sky #CFEAF6, coral #F4A7AE, peach #FBD9C9, slate blue #5878A6, seafoam #A6D0C6,
+   grey #DADDE3. Ink for text: #22304A.
+   Night: the same hues on deep tones of the ink. The page is a darker ink, text is mist,
+   accents are the light blue and the coral. */
+:root {
+  --site-mist: #f7fafc;
+  --site-light-blue: #a7c7e7;
+  --site-sky: #cfeaf6;
+  --site-coral: #f4a7ae;
+  --site-peach: #fbd9c9;
+  --site-slate: #5878a6;
+  --site-seafoam: #a6d0c6;
+  --site-grey: #dadde3;
+  --site-ink: #22304a;
+
+  --site-radius: 1rem; /* one corner radius for every card-like box and the menu bar */
+
+  /* Georgia for everything: it is on Windows, macOS and iOS, so the page looks the same there
+     without loading a font; elsewhere the system's serif stands in. */
+  --font-heading: Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-body: Georgia, Cambria, 'Times New Roman', Times, serif;
+
+  --page-bg: #f7fafc;
+  --page-fg: #111827;
+  --header-fg: #0f172a;
+  --footer-fg: #334155;
+  --accent: #5878a6;        /* links, numbers, small buttons */
+  --accent-strong: #466084; /* the same, pressed or hovered */
+  --muted: #4b5563;         /* secondary text */
+  --prose-fg: #334155;
+  --prose-strong: #0f172a;
+  --line: #e5e7eb;
+}
+.dark {
+  --page-bg: #151d2e;
+  --page-fg: #eef3f8;
+  --header-fg: #eef3f8;
+  --footer-fg: #a9b8cc;
+  --accent: #a7c7e7;
+  --accent-strong: #cfeaf6;
+  --muted: #9ca3af;
+  --prose-fg: #cbd5e1;
+  --prose-strong: #ffffff;
+  --line: rgb(255 255 255 / 0.12);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--page-fg);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+/* Subscripts and superscripts that do not push their line apart (C_P,total and the like). */
+sub,
+sup {
+  position: relative;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* ── Menu bar ────────────────────────────────────────────────────────────────────────────
+   A floating box: clear of the top and the sides of the window, as wide as the content under
+   it, frosted glass and rounded like the cards. */
+.page-header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 30;
+  padding: 0.75rem 1rem 0;
+}
+#site-header {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0.75rem 0;
+  color: var(--header-fg);
+  background: rgb(255 255 255 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--site-radius);
+  box-shadow: 0 6px 24px rgb(34 48 74 / 0.08);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.dark #site-header {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(167 199 231 / 0.14);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+}
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.75rem;
+}
+.navbar-brand {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+.navbar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-link {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.nav-link:hover,
+.navbar-brand:hover {
+  color: var(--accent-strong);
+}
+.navbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+}
+.theme-toggle,
+.navbar-burger {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.theme-toggle:hover,
+.navbar-burger:hover {
+  color: var(--accent);
+}
+/* By day the button shows the moon (go dark), by night the sun. */
+.theme-toggle__sun,
+.dark .theme-toggle__moon {
+  display: none;
+}
+.dark .theme-toggle__sun {
+  display: inline-flex;
+}
+.theme-toggle__moon {
+  display: inline-flex;
+}
+.navbar-burger {
+  display: none;
+  font-size: 1.75rem;
+}
+.navbar-burger__close {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .navbar-nav {
+    gap: 2rem;
+  }
+}
+/* Narrow windows: the links fold away under the bar and open with the button. */
+@media (max-width: 1023px) {
+  .navbar-brand {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+  .navbar-burger {
+    display: inline-flex;
+  }
+  .navbar-nav {
+    order: 3;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0 0.75rem;
+    text-align: center;
+  }
+  #nav-toggle:checked ~ .navbar-nav {
+    display: flex;
+  }
+  #nav-toggle:checked ~ .navbar-tools .navbar-burger__open {
+    display: none;
+  }
+  #nav-toggle:checked ~ .navbar-tools .navbar-burger__close {
+    display: inline-flex;
+  }
+  .navbar-tools {
+    padding-right: 0.25rem;
+  }
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────────────────── */
+.page-footer > footer {
+  margin: 6rem auto 1rem;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--footer-fg);
+}
+
+/* ── A page of its own (research project, publication) ───────────────────────────────────
+   A text column 42 rem wide in the middle; on wide screens the list of the page's headings
+   to its right. */
+.doc {
+  display: grid;
+  grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 42rem) minmax(1.5rem, 1fr);
+  padding: 4rem 0 2rem;
+}
+.doc__main {
+  grid-column: 2;
+  min-width: 0;
+}
+.doc__title {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  letter-spacing: -0.025em;
+  color: var(--prose-strong);
+}
+.doc__meta {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.doc__links {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  font-size: 0.875rem;
+}
+.doc__meta + .doc__links {
+  margin-top: 0.75rem;
+}
+/* A small upper-case link with an icon: PDF, Cite, Preprint, the links of a project. */
+.pub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.275em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pub-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+.featured-image {
+  display: block;
+  width: 100%;
+  margin: 4.125rem 0 4rem;
+}
+.dark .featured-image,
+.dark .pub-row img,
+.dark .research-card__cover img {
+  /* The figures are drawn on white: by night they are taken down a little so that they do
+     not glare. */
+  filter: brightness(0.9);
+}
+
+/* Running text written in Markdown */
+.prose {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: var(--prose-fg);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose p {
+  margin: 1.5rem 0;
+}
+.prose h2 {
+  margin: 3.5rem 0 2rem;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  color: var(--prose-strong);
+  scroll-margin-top: 1.5rem;
+}
+.prose h3 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--prose-strong);
+}
+.prose ul,
+.prose ol {
+  margin: 1.5rem 0;
+  padding-left: 1.6em;
+}
+.prose li {
+  margin: 0.75rem 0;
+}
+.prose li::marker {
+  color: #cbd5e1;
+}
+.prose a {
+  font-weight: 500;
+  color: var(--prose-strong);
+  text-decoration: underline;
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--prose-strong);
+}
+@media (max-width: 1023px) {
+  .doc {
+    padding-top: 2rem;
+  }
+  .prose {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .prose h2 {
+    margin: 2.5rem 0 1.25rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+/* The page's headings, to the right of the text on wide screens */
+.doc__toc {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .doc__toc {
+    display: block;
+    grid-column: 3;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    padding: 3.5rem 1.5rem 0 4.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .doc__toc p {
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .doc__toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .doc__toc li {
+    margin: 0.5rem 0;
+  }
+  .doc__toc a {
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .doc__toc a:hover {
+    color: var(--page-fg);
+  }
+}
+
+/* The author, under a research page */
+.author-box {
+  margin-top: 4rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.author-box__avatar {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+.author-box__label {
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.author-box__name {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.author-box__role {
+  font-weight: 700;
+}
+.author-box__links {
+  margin-top: 0.35rem;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.author-box__links a:hover {
+  color: var(--accent);
+}
+
+/* Neighbouring pages */
+.page-nav {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: 1.125rem;
+}
+.page-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.page-nav a:hover {
+  color: var(--accent);
+}
+
+/* A publication's page */
+.doc__label {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.doc__abstract {
+  margin-top: 0.75rem;
+}
+.doc__facts {
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 0.75rem 0;
+  align-items: baseline;
+}
+.doc__facts dt {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+.doc__facts dd {
+  margin: 0;
+}
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #a7f3d0;
+}
+.dark .badge {
+  color: #a7f3d0;
+  background: rgb(16 185 129 / 0.15);
+  border-color: rgb(16 185 129 / 0.35);
+}
+.doc__tags {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.doc__tags li {
+  padding: 0.35rem 1rem;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  background: rgb(15 23 42 / 0.06);
+}
+.dark .doc__tags li {
+  background: rgb(255 255 255 / 0.08);
+}
+@media (max-width: 640px) {
+  .doc__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem 0;
+  }
+  .doc__facts dd {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* The dialog opened by "Cite" */
+.cite-dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--site-radius);
+  color: var(--page-fg);
+  background: var(--page-bg);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.3);
+}
+.cite-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.cite-dialog h2 {
+  font-size: 1.25rem;
+}
+.cite-dialog pre {
+  margin: 1rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  background: rgb(15 23 42 / 0.06);
+}
+.dark .cite-dialog pre {
+  background: rgb(255 255 255 / 0.07);
+}
+.cite-dialog p {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.cite-dialog button {
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: none;
+}
+.cite-dialog button[data-copy] {
+  color: #fff;
+  background: var(--site-slate);
+  border-color: var(--site-slate);
+}

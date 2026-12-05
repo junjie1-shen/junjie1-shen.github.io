@@ -1,0 +1,5 @@
+{{- /* Links written in Markdown: addresses inside the site go through href.html (see there);
+       links to other sites open in a new tab. */ -}}
+{{- $external := strings.Contains .Destination "://" -}}
+<a href="{{ partial "href.html" .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}
