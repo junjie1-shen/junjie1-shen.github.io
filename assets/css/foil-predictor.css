@@ -475,9 +475,9 @@
   font-style: italic;
 }
 /* C with a bar over it (a mean over the cycle). The bar is drawn here rather than taken from the
-   font, whose accent is a hairline at this size: a short stroke of at least 2 px (thinner ones are
-   rounded down to 1 px on ordinary screens), a little above the letter and set to the right to
-   follow the slant of the italic. */
+   font, whose accent is so thin at this size that it fades: a short solid stroke, as thin as the
+   letter's own fine strokes (1 px at this size), a little above the letter and set to the right
+   to follow the slant of the italic. */
 .fd-bar {
   position: relative;
   display: inline-block;
@@ -489,8 +489,8 @@
   position: absolute;
   left: 0.2em;
   right: 0;
-  top: -0.05em;
-  border-top: max(2px, 0.12em) solid currentColor;
+  top: -0.03em;
+  border-top: max(1px, 0.08em) solid currentColor;
 }
 .fd-stat dd {
   margin: 0.15rem 0 0;
