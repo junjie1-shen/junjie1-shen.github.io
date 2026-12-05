@@ -240,9 +240,42 @@ sup {
 .theme-toggle__moon {
   display: inline-flex;
 }
+/* The switch between day and night (assets/js/site.js). Every part of the page changes in the
+   same frame: the fades meant for hovering (menu links, cards) are off for that moment, or the
+   text would trail behind the background. Where the browser can (View Transitions), the new look
+   then sweeps in over the old one behind a soft, wavy edge, like a dye spreading, speeding up and
+   then slowing down: night from the top left corner to the bottom right, day back from the bottom
+   right to the top left. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+.theme-wipe::view-transition-old(root),
+.theme-wipe::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* The new look shows through a picture of the wavy edge, made for the window's size by site.js
+   (--theme-wave, its size, where it starts); site.js then slides it across the page. */
+.theme-wipe::view-transition-new(root) {
+  -webkit-mask-image: var(--theme-wave);
+  mask-image: var(--theme-wave);
+  -webkit-mask-size: var(--theme-wave-size);
+  mask-size: var(--theme-wave-size);
+  -webkit-mask-position: var(--theme-wave-at);
+  mask-position: var(--theme-wave-at);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
 .navbar-burger {
   display: none;
   font-size: 1.75rem;
+}
+/* As tall as its drawing (like the sun and moon), so that it sits on the bar's middle line. */
+.navbar-burger__open {
+  display: inline-flex;
 }
 .navbar-burger__close {
   display: none;
@@ -279,8 +312,14 @@ sup {
   #nav-toggle:checked ~ .navbar-tools .navbar-burger__close {
     display: inline-flex;
   }
+  /* The day / night button at the far right, as on wide screens; the menu button before it. The
+     buttons' row keeps the height the bar had (when the menu button's line set it), open or shut. */
+  .theme-toggle {
+    order: 1;
+  }
   .navbar-tools {
-    padding-right: 0.25rem;
+    min-height: 3rem;
+    padding-right: 0;
   }
 }
 
