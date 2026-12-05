@@ -255,11 +255,12 @@ sup {
 }
 
 /* ── A page of its own (research project, publication) ───────────────────────────────────
-   A text column 42 rem wide in the middle; on wide screens the list of the page's headings
-   to its right. */
+   A text column 48 rem wide. On wide screens a page with headings has their list in a side
+   column to its right, and the two together (64 rem) sit in the middle of the window: wider
+   than before, narrower than the menu bar (76 rem). */
 .doc {
   display: grid;
-  grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 42rem) minmax(1.5rem, 1fr);
+  grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 48rem) minmax(1.5rem, 1fr);
   padding: 4rem 0 2rem;
 }
 .doc__main {
@@ -382,13 +383,16 @@ sup {
   display: none;
 }
 @media (min-width: 1280px) {
+  .doc:has(.doc__toc) {
+    grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 48rem) 16rem minmax(1.5rem, 1fr);
+  }
   .doc__toc {
     display: block;
     grid-column: 3;
     align-self: start;
     position: sticky;
     top: 1rem;
-    padding: 3.5rem 1.5rem 0 4.5rem;
+    padding: 3.5rem 0 0 3rem;
     font-size: 0.875rem;
     line-height: 1.5;
   }
