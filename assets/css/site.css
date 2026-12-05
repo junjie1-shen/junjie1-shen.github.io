@@ -302,11 +302,13 @@
 
 /* ── Glass ───────────────────────────────────────────────────────────────────────────────
    The research cards, the panels of the model and the publication rows are frosted glass over
-   the page picture, by day and by night, with the site's corner radius. (Markers and the
+   the page picture, by day and by night, with the site's corner radius; so is the panel round the
+   picture of a research or publication page (.featured). (Markers and the
    tooltip of the chart keep a solid colour, --fd-surface.) */
 .research-card,
 .fd-panel,
-.pub-row {
+.pub-row,
+.featured {
   border-radius: var(--site-radius);
   background: rgb(255 255 255 / 0.5);
   border: 1px solid rgb(255 255 255 / 0.75);
@@ -320,7 +322,8 @@
 }
 .dark .research-card,
 .dark .fd-panel,
-.dark .pub-row {
+.dark .pub-row,
+.dark .featured {
   box-shadow: none;
 }
 .dark .research-card {
@@ -332,7 +335,8 @@
   border-color: rgb(88 120 166 / 0.5);
   box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.3);
 }
-.dark .fd-panel {
+.dark .fd-panel,
+.dark .featured {
   background: rgb(255 255 255 / 0.04);
   border-color: rgb(167 199 231 / 0.16);
 }
@@ -542,6 +546,11 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* The pictures have transparent backgrounds: by night the plate behind them is dimmed like the
+   figures themselves (brightness 0.9 in base.css). */
+.dark .pub-row__thumb {
+  background: #e5e5e5;
 }
 .pub-row__body {
   flex: 1 1 0;

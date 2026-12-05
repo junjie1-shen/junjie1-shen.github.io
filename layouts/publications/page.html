@@ -7,7 +7,9 @@
     <div class="doc__links">{{ partial "pub-links.html" . }}</div>
     {{ with .Resources.GetMatch "{featured,cover}*" }}
       {{ $img := .Fit "1600x1600 webp" }}
-      <img class="featured-image" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+      <figure class="featured">
+        <img class="featured-image" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+      </figure>
     {{ end }}
 
     {{ with .Params.abstract }}

@@ -345,10 +345,22 @@ sup {
   color: var(--accent-strong);
   text-decoration: underline;
 }
+/* The page's picture sits in a glass panel like the cards of the home page (the glass itself:
+   site.css), with a little room around it and its own corners rounded. */
+.featured {
+  margin: 4.125rem 0 4rem;
+  padding: 0.75rem;
+}
 .featured-image {
   display: block;
   width: 100%;
-  margin: 4.125rem 0 4rem;
+  border-radius: 0.5rem;
+}
+/* The picture has no background of its own (its white was made transparent by
+   tools/make_transparent.ps1), so by day the figure lies directly on the glass. By night its black
+   lines and labels would vanish into the dark glass, so there it gets a light plate behind it. */
+.dark .featured-image {
+  background: #fff;
 }
 .dark .featured-image,
 .dark .pub-row img,
