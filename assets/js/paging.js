@@ -14,6 +14,8 @@
  *     on release, goes straight to the next or the previous block, wherever in the current block
  *     the drag began;
  *   - every move from block to block is one glide of GLIDE_MS that speeds up, then slows down.
+ *     Going down a block comes in at its start, going up at its end (when it is taller than the
+ *     body), so the part next to where the page came from is in view.
  */
 (function () {
   var body = document.querySelector('.page-body');
@@ -66,6 +68,12 @@
     blocks.forEach(function (s, i) { if (s.offsetTop <= mid) at = i; });
     return at;
   }
+  // Where a block comes in, by wheel, key or drag: going down at its start, going up at its end
+  // (for one taller than the body), so that the part next to where the page came from is in
+  // view, as in ordinary scrolling.
+  function arrival(s, dir) {
+    return dir > 0 ? s.offsetTop : Math.max(s.offsetTop, s.offsetTop + s.offsetHeight - body.clientHeight);
+  }
 
   // ── Wheel and keys ────────────────────────────────────────────────────────────────────
   // The browser animates its own scroll over a moment, so it can be heading further than where
@@ -92,8 +100,7 @@
     }
     var next = blocks[i + dir];
     if (!next) return false;
-    // Going down, a block comes in at its start; going up, a tall one at its end.
-    glide(dir > 0 ? next.offsetTop : Math.max(next.offsetTop, next.offsetTop + next.offsetHeight - body.clientHeight));
+    glide(arrival(next, dir));
     return true;
   }
   // One turn of the wheel, or one swipe on a touchpad, makes one move. A mouse wheel sends one
@@ -166,8 +173,8 @@
     justDragged = true;
     setTimeout(function () { justDragged = false; }, 0);
     var dy = e.clientY - d.y, need = Math.min(110, body.clientHeight * 0.12), i = current(d.top);
-    if (dy < -need && i < blocks.length - 1) glide(blocks[i + 1].offsetTop);
-    else if (dy > need && i > 0) glide(blocks[i - 1].offsetTop);
+    if (dy < -need && i < blocks.length - 1) glide(arrival(blocks[i + 1], 1));
+    else if (dy > need && i > 0) glide(arrival(blocks[i - 1], -1));
     else glide(d.top, RETURN_MS);
   }
   window.addEventListener('pointerup', release);
