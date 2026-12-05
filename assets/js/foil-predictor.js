@@ -417,13 +417,18 @@
   // ── Table ────────────────────────────────────────────────────────────────
   function drawTable() {
     var m = state.data.mean;
+    // Each average: what it is in words, its symbol (a bar over C for a mean over the cycle), the value.
+    var bar = '<i>C&#x0304;</i>';
     var rows = [
-      ['Mean C<sub>P,heave</sub>', fmt(m.CPh, 3)], ['Mean C<sub>P,pitch</sub>', fmt(m.CPp, 3)],
-      ['Mean C<sub>P,total</sub>', fmt(m.CPt, 3)], ['Mean C<sub>D</sub>', fmt(m.CD, 3)],
-      ['Efficiency η', fmt(m.eta * 100, 1) + '%']
+      ['Heave power', bar + '<sub>P,heave</sub>', fmt(m.CPh, 3)],
+      ['Pitch power', bar + '<sub>P,pitch</sub>', fmt(m.CPp, 3)],
+      ['Total power', bar + '<sub>P,total</sub>', fmt(m.CPt, 3)],
+      ['Drag', bar + '<sub>D</sub>', fmt(m.CD, 3)],
+      ['Efficiency', '<i>η</i>', fmt(m.eta * 100, 1) + '%']
     ];
     $('[data-fd="table"]').innerHTML = rows.map(function (r, i) {
-      return '<div class="fd-stat' + (i === 4 ? ' fd-stat--eta' : '') + '"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
+      return '<div class="fd-stat' + (i === 4 ? ' fd-stat--eta' : '') + '"><dt><span class="fd-stat__name">' + r[0] +
+        '</span><span class="fd-stat__sym">' + r[1] + '</span></dt><dd>' + r[2] + '</dd></div>';
     }).join('');
     $('[data-fd="range"]').hidden = state.data.inRange;
   }

@@ -17,3 +17,6 @@ Thumbs.db
 
 # The pictures the card covers were made from (unpublished originals)
 /tools/sources/
+
+# Local preview settings of the editor
+/.claude/

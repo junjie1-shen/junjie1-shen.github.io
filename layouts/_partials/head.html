@@ -13,8 +13,11 @@
 <meta property="og:url" content="{{ .Permalink }}">
 {{- with resources.Get "media/me.jpeg" }}{{ $og := .Fill "600x600 Center jpg" }}
 <meta property="og:image" content="{{ $og.Permalink }}">
-<link rel="icon" href="{{ (.Fill "64x64 Center png").RelPermalink }}">
 {{- end }}
+{{/* Browser-tab icons: static/favicon.svg and friends, made by tools/make_favicon.ps1. */}}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 
 {{/* Light or dark before the first paint: the visitor's own choice if there is one, otherwise
      the device's setting. The rest of the logic is assets/js/theme.js. */}}

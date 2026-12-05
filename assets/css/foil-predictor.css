@@ -456,10 +456,23 @@
 .fd-panel--table .fd-note {
   margin-top: 0.75rem;
 }
+/* The label of an average: its name on the left, its symbol on the right (as the inputs have it
+   in the Kinematics panel). Where the two do not fit on one line, the symbol goes under the name. */
 .fd-stat dt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 0.5rem;
   font-size: 0.875rem;
   color: var(--fd-text-2);
+}
+.fd-stat__name,
+.fd-stat__sym {
   white-space: nowrap;
+}
+.fd-stat__sym i {
+  font-style: italic;
 }
 .fd-stat dd {
   margin: 0.15rem 0 0;
