@@ -8,9 +8,10 @@ summary: "A closed-form model for force, moment, and power over the cycle."
 card_tags:
   - "Single foil"
   - "Prediction"
-# Small chips on the card, under the tags: what came out of this work.
+# Small chips on the card, under the tags: what came out of this work. `paper:` with the name
+# of a folder in content/publications/ is shown as "Paper [n]", n being that paper's number.
 results:
-  - "Paper [1]"
+  - paper: 2026-harmonic-power-oscillating-foils
   - "Talk, UMERC + METS 2026"
 # Links on the card and at the top of the page. icon: a name from layouts/_partials/icon.html
 links:

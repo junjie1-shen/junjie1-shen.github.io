@@ -511,9 +511,8 @@
 }
 
 /* ── Publication list ────────────────────────────────────────────────────────────────────
-   One row per publication, numbered [1], [2], ... in the order shown. */
+   One row per publication, with its number: [1] is the oldest (layouts/_partials/pub-number.html). */
 .pub-rows {
-  counter-reset: pub;
   width: 100%;
   max-width: 80rem;
   margin: 0 auto;
@@ -523,7 +522,6 @@
   gap: 1.25rem;
 }
 .pub-row {
-  counter-increment: pub;
   display: flex;
   gap: 1.5rem;
   align-items: flex-start;
@@ -553,8 +551,7 @@
   font-size: 1.125rem;
   line-height: 1.4;
 }
-.pub-row__title::before {
-  content: "[" counter(pub) "] ";
+.pub-row__num {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--site-slate);
@@ -584,7 +581,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
 }
-.dark .pub-row__title::before {
+.dark .pub-row__num {
   color: var(--site-light-blue);
 }
 .dark .pub-row__authors {

@@ -1,4 +1,4 @@
-{{/* One publication: picture on the left; number, title, authors, venue and links on the right.
+{{/* One publication: picture on the left; number (pub-number.html), title, authors, venue and links on the right.
      Picture: featured.* in the publication's folder, shown whole. The author whose name is
      that of data/me.yaml is set in bold. */}}
 {{ $me := hugo.Data.me }}
@@ -11,7 +11,7 @@
     {{ end }}
   </a>
   <div class="pub-row__body">
-    <h3 class="pub-row__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <h3 class="pub-row__title"><span class="pub-row__num">[{{ partial "pub-number.html" . }}]</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     {{ with .Params.authors }}
       <p class="pub-row__authors">
         {{- range $i, $name := . -}}

@@ -1,5 +1,6 @@
-{{/* Publication list: one row per folder in content/publications/, newest first. The rows are
-     numbered [1], [2], ... in this order. */}}
+{{/* Publication list: one row per folder in content/publications/, newest first. Each row
+     carries its number: [1] is the oldest paper, so the numbers count down the list and never
+     change when a paper is added. */}}
 <section id="papers" class="home-block">
   <h2 class="block-title">{{ .Params.papers.title }}</h2>
   <div class="pub-rows">

@@ -1,5 +1,5 @@
 {{/* One research card. From the page's front matter: title, summary, card_tags (filled tags),
-     results (pale chips), links. Cover: featured.* in the page's folder, a 3:2 picture of which
+     results (pale chips; an entry `paper: <publication folder>` is shown as "Paper [n]"), links. Cover: featured.* in the page's folder, a 3:2 picture of which
      the card shows the middle band under a dark gradient. */}}
 <article class="research-card">
   <div class="research-card__cover">
@@ -15,7 +15,7 @@
       <div class="research-card__tags">{{ range . }}<span class="research-card__tag">{{ . }}</span>{{ end }}</div>
     {{ end }}
     {{ with .Params.results }}
-      <div class="research-card__outputs">{{ range . }}<span>{{ . }}</span>{{ end }}</div>
+      <div class="research-card__outputs">{{ range . }}<span>{{ if reflect.IsMap . }}Paper [{{ partial "pub-number.html" .paper }}]{{ else }}{{ . }}{{ end }}</span>{{ end }}</div>
     {{ end }}
     {{ with .Params.links }}
       <div class="research-card__links">

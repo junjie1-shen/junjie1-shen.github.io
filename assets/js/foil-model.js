@@ -106,60 +106,6 @@
     return params.every(function (d) { return p[d.key] >= d.min - 1e-9 && p[d.key] <= d.max + 1e-9; });
   }
 
-  // ── Model error ────────────────────────────────────────────────────────────────────────
-  // window.FoilError (foil-error.js, made by tools/make_foil_error.py) holds, at every training
-  // point, local quantiles of (simulation - leave-one-out prediction): a low and a high offset
-  // at a few phases of the cycle for each plotted series, and a half-width for each cycle
-  // average. The training points form a regular grid, so the values at p are interpolated
-  // linearly in the three inputs. Outside the grid there is nothing to estimate from: null.
-  var E = window.FoilError, decoded = {};
-
-  function bytes(key) {
-    if (!decoded[key]) {
-      var s = atob(E.series[key].data), a = new Int8Array(s.length);
-      for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
-      decoded[key] = a;
-    }
-    return decoded[key];
-  }
-
-  function locate(axis, v) {
-    var n = axis.length;
-    if (v < axis[0] - 1e-9 || v > axis[n - 1] + 1e-9) return null;
-    var x = (v - axis[0]) / (axis[n - 1] - axis[0]) * (n - 1);
-    var i = Math.min(n - 2, Math.max(0, Math.floor(x)));
-    return { i: i, t: Math.min(1, Math.max(0, x - i)) };
-  }
-
-  // -> { phases, level, meanLevel, band: { CL: { lo: [...], hi: [...] }, ... }, mean: { CPt: halfWidth, ... } }
-  //    band offsets are added to the model curve; phase j is tau = j / phases.
-  function uncertainty(p) {
-    if (!E) return null;
-    var a = locate(E.f, p.fstar), b = locate(E.h0, p.h0), c = locate(E.theta0, p.theta0);
-    if (!a || !b || !c) return null;
-    var nh = E.h0.length, nt = E.theta0.length, P = E.phases, corners = [];
-    for (var di = 0; di < 2; di++) for (var dj = 0; dj < 2; dj++) for (var dk = 0; dk < 2; dk++) {
-      var w = (di ? a.t : 1 - a.t) * (dj ? b.t : 1 - b.t) * (dk ? c.t : 1 - c.t);
-      if (w > 0) corners.push({ w: w, index: ((a.i + di) * nh + (b.i + dj)) * nt + (c.i + dk) });
-    }
-    var out = { phases: P, level: E.band_level, meanLevel: E.mean_level, band: {}, mean: {} };
-    Object.keys(E.series).forEach(function (key) {
-      var d = bytes(key), sc = E.series[key].scale, lo = [], hi = [], j;
-      for (j = 0; j < P; j++) { lo.push(0); hi.push(0); }
-      corners.forEach(function (cn) {
-        var base = cn.index * 2 * P;
-        for (j = 0; j < P; j++) { lo[j] += cn.w * d[base + j] * sc; hi[j] += cn.w * d[base + P + j] * sc; }
-      });
-      out.band[key] = { lo: lo, hi: hi };
-    });
-    Object.keys(E.means).forEach(function (key) {
-      var s = 0;
-      corners.forEach(function (cn) { s += cn.w * E.means[key][cn.index]; });
-      out.mean[key] = s;
-    });
-    return out;
-  }
-
   window.FoilModel = {
     placeholder: false,
     params: params,
@@ -170,7 +116,6 @@
     coeffs: coeffs,
     predict: predict,
     inRange: inRange,
-    uncertainty: uncertainty,
     field: null
   };
 })();

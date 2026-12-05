@@ -1,4 +1,4 @@
-{{/* A page of its own, such as a research project: title, links, cover picture, text, author,
+{{/* A page of its own, such as a research project: title, links, cover picture, text,
      neighbouring pages; on wide screens the list of headings on the right. */}}
 {{ define "main" }}
 <div class="doc">
@@ -17,7 +17,9 @@
       <img class="featured-image" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
     {{ end }}
     <div class="prose">{{ .Content }}</div>
-    {{ partial "author-box.html" . }}
+    {{/* The author box (portrait, name, role, bio) is switched off for now. To show it under
+         every research page again, put this line back:
+           {{ partial "author-box.html" . }}  */}}
     {{ partial "page-nav.html" . }}
   </article>
   {{ with .Fragments.Headings }}

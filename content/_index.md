@@ -7,11 +7,10 @@ research:
 model:
   title: Predictive Model
   text: "Choose the kinematics of an oscillating-foil energy harvester and see the predicted force, moment and power coefficients over one cycle."
-  # Reference mark on the chart and on the averages: the number of the paper in the
-  # publication list, linking to that block.
+  # The paper the model comes from: the name of its folder in content/publications/. The chart
+  # and the averages show its number in the publication list, [n], as a link to the list.
   cite:
-    text: "[1]"
-    url: "#papers"
+    paper: 2026-harmonic-power-oscillating-foils
 papers:
   title: Publication List
 ---

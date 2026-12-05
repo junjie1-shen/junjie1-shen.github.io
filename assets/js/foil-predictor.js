@@ -29,7 +29,7 @@
   ];
   function swatch(s) { return '<span class="fd-swatch' + (s.dash ? ' fd-swatch--dash' : '') + (s.bold ? ' fd-swatch--bold' : '') + '" style="color:' + s.color + '"></span>'; }
 
-  var state = { p: {}, tau: 0, playing: true, hoverTau: null, data: null, showError: false };
+  var state = { p: {}, tau: 0, playing: true, hoverTau: null, data: null };
   M.params.forEach(function (d) { state.p[d.key] = d.value; });
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) state.playing = false;
 
@@ -67,22 +67,12 @@
     d.mean.Yp = hi - lo;
     d.mean.eta = d.mean.CPt / d.mean.Yp;
     d.inRange = M.inRange(state.p);
-    // Model error at these inputs (null outside the training range, or when there is no data).
-    d.unc = M.uncertainty ? M.uncertainty(state.p) : null;
     state.data = d;
   }
 
   function valueAt(key, tau) {
     var x = ((tau % 1) + 1) % 1 * N, i = Math.floor(x), t = x - i, a = state.data[key];
     return a[i] + (a[Math.min(i + 1, N)] - a[i]) * t;
-  }
-
-  // A band offset is stored at a few phases of the cycle. Smooth periodic interpolation
-  // (Catmull-Rom) between them.
-  function offsetAt(arr, tau) {
-    var P = arr.length, x = ((tau % 1) + 1) % 1 * P, i = Math.floor(x), t = x - i;
-    var p0 = arr[(i + P - 1) % P], p1 = arr[i % P], p2 = arr[(i + 1) % P], p3 = arr[(i + 2) % P];
-    return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
   }
 
   // ── Controls ─────────────────────────────────────────────────────────────
@@ -116,10 +106,7 @@
             '<span class="fd-toggle__pill">' + swatch(s) +
             '<span>C<sub>' + s.sub + '</sub></span></span></label>';
         }).join('') + '</div>';
-    }).join('') + (M.uncertainty && M.uncertainty(state.p) ?
-      // Third group: the model-error switch, off to start with.
-      '<div class="fd-legend__group fd-legend__group--error"><label class="fd-toggle" title="Error of the model against the simulations it was built from, each one predicted without using it. The band holds 80% of them; the averages show a 90% interval.">' +
-      '<input type="checkbox" data-fd-error><span class="fd-toggle__pill"><span class="fd-swatch fd-swatch--band"></span><span>Model error</span></span></label></div>' : '');
+    }).join('');
 
     root.addEventListener('input', function (e) {
       var t = e.target, key = t.getAttribute('data-key');
@@ -133,9 +120,6 @@
       if (t.hasAttribute('data-series')) {
         SERIES.forEach(function (s) { if (s.key === t.getAttribute('data-series')) s.on = t.checked; });
         drawChart();
-      } else if (t.hasAttribute('data-fd-error')) {
-        state.showError = t.checked;
-        drawChart(); drawTable();
       }
     });
     root.addEventListener('click', function (e) {
@@ -308,20 +292,15 @@
   // different set of lines is shown.
   var extents = null;
   function computeExtents() {
-    // ext[key] = [lowest, highest, lowest with the error band, highest with the error band]
+    // ext[key] = [lowest, highest]
     var G = 9, ext = {}, savedP = state.p, savedData = state.data;
-    SERIES.forEach(function (s) { ext[s.key] = [0, 0, 0, 0]; });
+    SERIES.forEach(function (s) { ext[s.key] = [0, 0]; });
     (function walk(i, p) {
       if (i === M.params.length) {
         state.p = p; compute();
         SERIES.forEach(function (s) {
           var a = state.data[s.key], e = ext[s.key];
           for (var n = 0; n < a.length; n++) { if (a[n] < e[0]) e[0] = a[n]; if (a[n] > e[1]) e[1] = a[n]; }
-          var u = state.data.unc;
-          if (u) for (var j = 0; j < u.phases; j++) {
-            var v = valueAt(s.key, j / u.phases);
-            e[2] = Math.min(e[2], v + u.band[s.key].lo[j]); e[3] = Math.max(e[3], v + u.band[s.key].hi[j]);
-          }
         });
         return;
       }
@@ -340,13 +319,11 @@
   function drawChart() {
     var d = state.data, vis = SERIES.filter(function (s) { return s.on; });
     if (!extents) extents = computeExtents();
-    var band = state.showError && d.unc ? d.unc.band : null;
     var lo = 0, hi = 0;
     vis.forEach(function (s) {
-      // A little headroom, because the grid can miss the exact extreme. With the error band
-      // switched on, make room for the band as well.
+      // A little headroom, because the grid can miss the exact extreme.
       var e = extents[s.key];
-      lo = Math.min(lo, e[0] * 1.03, state.showError ? e[2] * 1.03 : 0); hi = Math.max(hi, e[1] * 1.03, state.showError ? e[3] * 1.03 : 0);
+      lo = Math.min(lo, e[0] * 1.03); hi = Math.max(hi, e[1] * 1.03);
       // Typed inputs outside the ranges can go further still: then follow the curves.
       d[s.key].forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; });
     });
@@ -369,17 +346,6 @@
         '<text x="' + X(t) + '" y="' + (C.h - C.b + 22) + '" text-anchor="middle" class="fd-tick">' + t + '</text>';
     });
     g += '<text x="' + X(0.5) + '" y="' + (C.h - 6) + '" text-anchor="middle" class="fd-axis-title">t / T</text>';
-
-    // Error band, under the lines: the model curve plus the low and the high offset.
-    if (band) vis.forEach(function (s) {
-      var b = band[s.key], up = '', down = '';
-      for (i = 0; i <= N; i++) {
-        var x = X(d.tau[i]).toFixed(1), y = d[s.key][i];
-        up += (i ? 'L' : 'M') + x + ',' + yScale(y + offsetAt(b.hi, d.tau[i])).toFixed(1);
-        down = 'L' + x + ',' + yScale(y + offsetAt(b.lo, d.tau[i])).toFixed(1) + down;
-      }
-      g += '<path d="' + up + down + 'Z" class="fd-band" style="fill:' + s.color + '"/>';
-    });
 
     // No labels on the lines: the toggles above carry each line's colour, and the hover
     // readout names every value.
@@ -451,17 +417,13 @@
   // ── Table ────────────────────────────────────────────────────────────────
   function drawTable() {
     var m = state.data.mean;
-    // With the model error switched on, each average carries its interval. The efficiency is
-    // the total power over the swept height, so its interval is that of the power, scaled.
-    var u = state.showError && state.data.unc ? state.data.unc.mean : null;
-    var pm = function (v, digits, unit) { return u ? '<span class="fd-stat__pm">± ' + v.toFixed(digits) + (unit || '') + '</span>' : ''; };
     var rows = [
-      ['Mean C<sub>P,heave</sub>', fmt(m.CPh, 3), u && pm(u.CPh, 3)], ['Mean C<sub>P,pitch</sub>', fmt(m.CPp, 3), u && pm(u.CPp, 3)],
-      ['Mean C<sub>P,total</sub>', fmt(m.CPt, 3), u && pm(u.CPt, 3)], ['Mean C<sub>D</sub>', fmt(m.CD, 3), u && pm(u.CD, 3)],
-      ['Efficiency η', fmt(m.eta * 100, 1) + '%', u && pm(u.CPt / m.Yp * 100, 1, '%')]
+      ['Mean C<sub>P,heave</sub>', fmt(m.CPh, 3)], ['Mean C<sub>P,pitch</sub>', fmt(m.CPp, 3)],
+      ['Mean C<sub>P,total</sub>', fmt(m.CPt, 3)], ['Mean C<sub>D</sub>', fmt(m.CD, 3)],
+      ['Efficiency η', fmt(m.eta * 100, 1) + '%']
     ];
     $('[data-fd="table"]').innerHTML = rows.map(function (r, i) {
-      return '<div class="fd-stat' + (i === 4 ? ' fd-stat--eta' : '') + '"><dt>' + r[0] + '</dt><dd>' + r[1] + (r[2] || '') + '</dd></div>';
+      return '<div class="fd-stat' + (i === 4 ? ' fd-stat--eta' : '') + '"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
     }).join('');
     $('[data-fd="range"]').hidden = state.data.inRange;
   }

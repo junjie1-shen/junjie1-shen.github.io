@@ -4,12 +4,12 @@
     Coefficients (generated):          assets/js/foil-coefficients.js, see tools/make_foil_coefficients.js
     Interface:                         assets/js/foil-predictor.js
     Styles:                            assets/css/foil-predictor.css
-  Heading, text and reference mark: `model` in content/_index.md.
-  The model-error display (tools/make_foil_error.py) is not part of this site: its data file is
-  not shipped.
+  Heading, text and the paper the reference mark points to: `model` in content/_index.md.
 */}}
 {{ $m := .Params.model }}
-{{ $cite := $m.cite }}
+{{/* The reference mark: the number of the paper named in model.cite.paper, linking to the list. */}}
+{{ $cite := dict }}
+{{ with $m.cite.paper }}{{ $cite = dict "text" (printf "[%d]" (partial "pub-number.html" .)) "url" "#papers" }}{{ end }}
 <section id="model" class="home-block">
   <div class="fd" data-foil-demo>
     <header class="fd-header">

@@ -28,8 +28,10 @@ replace `featured.png`. The card shows `title`, `summary`, `card_tags` (filled t
 3:2 picture; the card shows the middle 74 % of its height under a dark gradient.
 
 **A new publication**: copy the folder in `content/publications/`, edit `index.md`, replace
-`featured.jpg` and `cite.bib`. The list is numbered [1], [2], ... newest first, and the
-reference mark of the model (`model.cite` in `content/_index.md`) points to a number in it.
+`featured.jpg` and `cite.bib`. Papers are numbered by date, [1] being the oldest, so a new
+paper gets the next number and the old numbers stay. References to a paper name its folder
+(`model.cite.paper` in `content/_index.md`, `paper:` under `results` of a research page) and
+show its number by themselves.
 
 ## Where things are
 

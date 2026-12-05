@@ -1,0 +1,23 @@
+{{- /*
+  The number of a publication, as shown in the list: [1] is the oldest, and a new paper gets the
+  next number. So a number, once given, never changes, and every place that refers to a paper
+  (the list, the model's reference mark, a "Paper [n]" chip on a research card) asks here
+  instead of having the number written in.
+
+    {{ partial "pub-number.html" $page }}                                  a publication's page
+    {{ partial "pub-number.html" "2026-harmonic-power-oscillating-foils" }}  or its folder name
+
+  Returns 0 if there is no such publication.
+*/ -}}
+{{- $target := . -}}
+{{- if not (reflect.IsPage $target) -}}
+  {{- $target = site.GetPage (printf "/publications/%v" .) -}}
+  {{- if not $target }}{{ warnf "pub-number.html: no publication folder named %q" . }}{{ end -}}
+{{- end -}}
+{{- $n := 0 -}}
+{{- with $target -}}
+  {{- range $i, $p := (where site.RegularPages "Section" "publications").ByDate -}}
+    {{- if eq $p.Path $target.Path }}{{ $n = add $i 1 }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $n -}}
