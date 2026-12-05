@@ -105,8 +105,8 @@
   border-color: rgb(255 255 255 / 0.15);
 }
 /* Under the portrait: the drawing (layouts/_partials/hongkou.html), then the place close under
-   it, centred; the drawing the darker of the two. On a wide screen the place is level with the
-   last line of the bio. */
+   it, centred, both in the blue of the role. On a wide screen the place is level with the last
+   line of the bio. */
 .intro-card__from {
   grid-area: from;
   align-self: end;
@@ -116,7 +116,7 @@
   display: block;
   width: 100%;
   height: auto;
-  color: rgb(15 23 42 / 0.75);
+  color: var(--site-slate); /* the blue of the role, as the place under it */
 }
 .intro-card__from-text {
   display: block;
@@ -125,13 +125,13 @@
   white-space: nowrap;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: rgb(15 23 42 / 0.5);
+  color: var(--site-slate); /* the blue of the role */
 }
 .dark .intro-card__drawing {
-  color: rgb(248 250 252 / 0.75);
+  color: var(--site-light-blue);
 }
 .dark .intro-card__from-text {
-  color: rgb(248 250 252 / 0.5);
+  color: var(--site-light-blue);
 }
 .intro-card__body {
   min-width: 0;
