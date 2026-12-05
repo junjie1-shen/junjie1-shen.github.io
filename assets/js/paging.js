@@ -139,6 +139,47 @@
     else leftToBrowser(dir, step);
   });
 
+  // ── A block a little too tall ─────────────────────────────────────────────────────────
+  // A block only a little taller than the body would scroll a few pixels before the next one
+  // comes in. Its part marked data-fit (the panels of the model, not its heading) is then scaled
+  // down, with CSS zoom so that the layout follows, just enough for the block to fit, but not
+  // below FIT_MIN. It keeps its full-size width in its own (zoomed) units, so that all of it
+  // shrinks alike (left to fill the width, its wide column would grow instead), and is centred.
+  // A block that would need more keeps its size and scrolls (see page above).
+  var FIT_MIN = 0.9;
+  var fitting = blocks.map(function (s) { return s.querySelector('[data-fit]'); });
+  var fitQueued = false;
+  function fit() {
+    fitQueued = false;
+    fitting.forEach(function (el, i) {
+      if (!el) return;
+      var st = el.style;
+      st.zoom = st.width = st.marginLeft = st.marginRight = '';          // measure at full size
+      if (!paged()) return;
+      var over = blocks[i].offsetHeight - body.clientHeight;
+      if (over <= 0) return;
+      var cs = getComputedStyle(el);
+      var h = el.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      var z = (h - over - 1) / h;
+      if (z < FIT_MIN) return;
+      st.width = el.getBoundingClientRect().width + 'px';
+      st.marginLeft = st.marginRight = 'auto';
+      st.zoom = z.toFixed(4);
+    });
+  }
+  function refit() {
+    if (fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(fit);
+  }
+  // Again whenever the body changes size (the window) or the part itself does (its content is
+  // drawn after this script runs, and can grow, e.g. by a note under the inputs).
+  if (window.ResizeObserver && fitting.some(Boolean)) {
+    var watch = new ResizeObserver(refit);
+    watch.observe(body);
+    fitting.forEach(function (el) { if (el) watch.observe(el); });
+  }
+
   // ── Drag ──────────────────────────────────────────────────────────────────────────────
   // Mouse only (a touch screen scrolls by itself). Not from the controls of the model or its
   // chart, which have their own use for a press. A press that moves less than DRAG_START, or
