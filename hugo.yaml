@@ -1,8 +1,8 @@
 # Site configuration. Plain Hugo: no theme, no Node. Templates are in layouts/, styles in
 # assets/css/, scripts in assets/js/. Build with `hugo`, preview with `hugo server`.
 #
-# baseURL: the address the site is published at (the repository fireflies007.github.io).
-baseURL: 'https://fireflies007.github.io/'
+# baseURL: the address the site is published at (the repository junjie1-shen/junjie1-shen.github.io).
+baseURL: 'https://junjie1-shen.github.io/'
 title: 'SHEN, Junjie'
 locale: en-us
 defaultContentLanguage: en
