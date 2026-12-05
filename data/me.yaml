@@ -18,11 +18,11 @@ affiliations:
   - name: Department of Mechanical Engineering
   - name: University of Wisconsin–Madison
 
-# Icons beside the name. icon: a name from layouts/_partials/icon.html
-links:
-  - icon: envelope
-    url: mailto:jshen89@wisc.edu
-    label: E-mail Me
+# Icons beside the name: none for now. To add one, write for example
+#   links:
+#     - icon: envelope            (a name from layouts/_partials/icon.html)
+#       url: mailto:<address>
+#       label: E-mail Me
 
 interests:
   - Computational Fluid Dynamics
