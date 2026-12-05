@@ -5,6 +5,8 @@ name:
   family: Shen
   alternate: '沈俊劼'
 role: PhD Student
+# Shown after the role, lighter: "PhD Student, since Fall 2025".
+role_since: Fall 2025
 bio: |
   I am a PhD student working with Prof. Jennifer Franck at UW–Madison.
   My research combines computational fluid dynamics and machine learning

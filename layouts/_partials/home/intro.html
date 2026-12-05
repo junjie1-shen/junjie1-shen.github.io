@@ -34,7 +34,7 @@
           {{ end }}
         </div>
 
-        {{ with $me.role }}<p class="intro-card__role">{{ . }}</p>{{ end }}
+        {{ with $me.role }}<p class="intro-card__role">{{ . }}{{ with $me.role_since }}<span class="intro-card__since">, since {{ . }}</span>{{ end }}</p>{{ end }}
         <p class="intro-card__meta">
           {{ range $me.affiliations }}
             <span class="intro-card__aff">{{ if .url }}<a href="{{ .url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</span>

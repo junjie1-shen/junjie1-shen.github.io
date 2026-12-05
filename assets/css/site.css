@@ -180,6 +180,15 @@
   font-weight: 700;
   color: var(--site-slate);
 }
+/* ", since Fall 2025" after the role: lighter, plain and a little smaller, as the affiliations. */
+.intro-card__since {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: rgb(15 23 42 / 0.6);
+}
+.dark .intro-card__since {
+  color: rgb(248 250 252 / 0.6);
+}
 /* Wide: each affiliation on a line of its own. */
 .intro-card__meta {
   margin-top: 0.5rem;
@@ -313,22 +322,19 @@
     margin-top: 0.6rem;
     font-size: 1.0625rem;
   }
+  /* The lab on a line of its own, then the department and the university side by side, apart
+     (a space, no dot), or one under the other where they do not fit. */
   .intro-card__meta {
     margin-top: 0.15rem;
+    column-gap: 1rem;
     font-size: 0.9375rem;
     line-height: 1.6;
   }
-  /* The lab on a line of its own, then the department and the university. */
   .intro-card__aff {
     flex-basis: auto;
   }
   .intro-card__aff:first-child {
     flex-basis: 100%;
-  }
-  .intro-card__aff:not(:first-child):not(:last-child)::after {
-    content: "·";
-    margin: 0 0.5rem;
-    opacity: 0.5;
   }
   .intro-card__bio {
     margin-top: 1rem;
@@ -415,9 +421,6 @@
   .intro-card__aff:first-child {
     flex-basis: auto;
     white-space: normal;
-  }
-  .intro-card__aff:not(:first-child):not(:last-child)::after {
-    content: none;
   }
   .intro-card__side {
     grid-area: side;
