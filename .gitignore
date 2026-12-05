@@ -11,3 +11,6 @@ Thumbs.db
 # A script that only runs on the research machine. It stays in the folder for the owner's use
 # and is not part of the public repository.
 /tools/make_power_cover.py
+
+# The owner's own notes on how the site is put together
+/NOTES.md
