@@ -418,7 +418,7 @@
   function drawTable() {
     var m = state.data.mean;
     // Each average: what it is in words, its symbol (a bar over C for a mean over the cycle), the value.
-    var bar = '<i>C&#x0304;</i>';
+    var bar = '<i class="fd-bar">C</i>';
     var rows = [
       ['Heave power', bar + '<sub>P,heave</sub>', fmt(m.CPh, 3)],
       ['Pitch power', bar + '<sub>P,pitch</sub>', fmt(m.CPp, 3)],
