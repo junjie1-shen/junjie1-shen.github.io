@@ -27,14 +27,16 @@ links:
      The card shows the middle band of a 3:2 image, about twice as wide as high. -->
 
 An oscillating foil extracts power from a current by heaving and pitching. Its motion is large and
-its forces are set by the vortices it sheds, so classical unsteady aerodynamics does not give the
-force and power over the cycle.
+its forces are set by the vortices it sheds, so classical unsteady aerodynamics cannot accurately
+predict the time-dependent force and power.
 
 From 405 two-dimensional simulations that cover heave amplitude, pitch amplitude and frequency, the
-lift and the pitching moment are written as a few Fourier harmonics, and each Fourier coefficient
-as a short polynomial in the three kinematic parameters. The result is a closed-form expression for
-the force, moment, and power at every instant of the cycle. It can stand in for a simulation
-when designing a device or an array. The [interactive model](/#model) on the home page runs it.
+lift and the pitching moment are decomposed into odd Fourier harmonics, and each Fourier
+coefficient is regressed on sixteen physics-based polynomial terms in the kinematic parameters.
+The result is a closed-form expression for the force, moment, and power at every instant of the
+cycle. The model recovers the cycle-averaged power with a leave-one-out R² of 0.98, and reproduces
+the instantaneous lift with a median peak error of 9% and a median phase error below 1% of the
+period. It can stand in for a simulation when designing a device or an array. The [interactive model](/#model) on the home page runs it.
 
 ## Related work
 

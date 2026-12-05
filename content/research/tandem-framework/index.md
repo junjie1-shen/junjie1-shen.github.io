@@ -1,5 +1,5 @@
 ---
-title: "Tandem-foil array design tool"
+title: "Tandem-foil array framework"
 date: 2026-12-01
 summary: "Predicting and optimizing the power of a two-foil tandem array."
 card_tags:
@@ -20,10 +20,10 @@ links:
 In an array, a downstream foil works in the wake of the one ahead of it. Depending on spacing and
 timing it can lose power to that wake or gain from it.
 
-This work predicts the power of a two-foil tandem array without simulating the pair. One model gives the
-forces and power of a foil from its kinematics, a second gives the wake behind the leading
-foil, and both feed the wake-foil interaction model of Ribeiro and Franck (2024). With the three
-together the kinematics
+This work predicts the power and efficiency of a two-foil tandem array without simulating the
+pair. Two neural networks trained on single-foil simulations are used: one gives the forces and
+power of a foil from its kinematics, the other the wake behind the leading foil. Both feed the
+wake-foil interaction model of Ribeiro and Franck (2024). With the three together the kinematics
 of the array can be optimized under constraints, and the outcome is compared with simulations of
 both foils.
 
