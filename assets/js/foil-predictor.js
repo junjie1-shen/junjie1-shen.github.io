@@ -104,7 +104,7 @@
         g[1].map(function (k) { return SERIES.filter(function (s) { return s.key === k; })[0]; }).map(function (s) {
           return '<label class="fd-toggle"><input type="checkbox" data-series="' + s.key + '"' + (s.on ? ' checked' : '') + '>' +
             '<span class="fd-toggle__pill">' + swatch(s) +
-            '<span>C<sub>' + s.sub + '</sub></span></span></label>';
+            '<span><i>C</i><sub>' + s.sub + '</sub></span></span></label>';
         }).join('') + '</div>';
     }).join('');
 
@@ -386,11 +386,11 @@
     if (state.hoverTau === null || !hoverEl) { if (hoverEl) hoverEl.style.display = 'none'; tip.hidden = true; return; }
     var tau = state.hoverTau, x = X(tau), vis = SERIES.filter(function (s) { return s.on; });
     var dots = '<line x1="' + x + '" x2="' + x + '" y1="' + C.t + '" y2="' + (C.h - C.b) + '" class="fd-crosshair"/>';
-    var rows = '<div class="fd-tip__head">t / T = ' + tau.toFixed(2) + '</div>';
+    var rows = '<div class="fd-tip__head"><i>t</i> / <i>T</i> = ' + tau.toFixed(2) + '</div>';
     vis.forEach(function (s) {
       var v = valueAt(s.key, tau);
       dots += '<circle cx="' + x + '" cy="' + yScale(v) + '" r="4.5" class="fd-dot" style="fill:' + s.color + '"/>';
-      rows += '<div class="fd-tip__row">' + swatch(s) + '<span>C<sub>' + s.sub + '</sub></span><b>' + fmt(v, 3) + '</b></div>';
+      rows += '<div class="fd-tip__row">' + swatch(s) + '<span><i>C</i><sub>' + s.sub + '</sub></span><b>' + fmt(v, 3) + '</b></div>';
     });
     hoverEl.innerHTML = dots; hoverEl.style.display = '';
     tip.innerHTML = rows; tip.hidden = false;
