@@ -11,6 +11,10 @@ bio: |
   to understand, predict, and optimize the performance of oscillating
   hydrofoil turbines for marine energy harvesting.
 
+# Where I am from: a line under the portrait.
+hometown:
+  text: From Hongkou, Shanghai
+
 # The first one gets a line of its own.
 affiliations:
   - name: Computational Flow Physics and Modeling Lab

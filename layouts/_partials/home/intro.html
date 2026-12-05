@@ -1,34 +1,46 @@
-{{/* Introduction: portrait, name, role, affiliations, bio; research interests on the right.
-     Everything comes from data/me.yaml; the portrait is assets/media/me.jpeg. */}}
+{{/* Introduction: portrait, with a drawing of where I am from under it; name, role, affiliations
+     and bio; research interests on the right. On a wide screen the portrait stands level with the
+     name, role and affiliations, and the drawing with the bio (assets/css/site.css). Everything
+     comes from data/me.yaml; the portrait is assets/media/me.jpeg, the drawing hongkou.html. */}}
 {{ $me := hugo.Data.me }}
 <section id="intro" class="home-block home-block--intro">
   <div class="intro-card">
-    {{ with resources.Get "media/me.jpeg" }}
-      {{ $img := .Fill "560x560 Center webp" }}
-      <img class="intro-card__avatar" src="{{ $img.RelPermalink }}" width="264" height="264" alt="{{ $me.name.display }}">
-    {{ end }}
+    <figure class="intro-card__photo">
+      {{ with resources.Get "media/me.jpeg" }}
+        {{ $img := .Fill "560x560 Center webp" }}
+        <img class="intro-card__avatar" src="{{ $img.RelPermalink }}" width="264" height="264" alt="{{ $me.name.display }}">
+      {{ end }}
+      {{ with $me.hometown }}
+        <figcaption class="intro-card__from">
+          {{ partial "hongkou.html" }}
+          <span class="intro-card__from-text">{{ .text }}</span>
+        </figcaption>
+      {{ end }}
+    </figure>
 
     <div class="intro-card__body">
-      <div class="intro-card__head">
-        <h1 class="intro-card__name">
-          {{ $me.name.display }}
-          {{ with $me.name.alternate }}<span class="intro-card__alt" lang="zh">{{ . }}</span>{{ end }}
-        </h1>
-        {{ with $me.links }}
-          <div class="intro-card__links">
-            {{ range . }}
-              <a href="{{ .url | safeURL }}" {{ if not (hasPrefix .url "mailto:") }}target="_blank" rel="noopener"{{ end }} aria-label="{{ .label | default .icon }}" title="{{ .label }}">{{ partial "icon.html" .icon }}</a>
-            {{ end }}
-          </div>
-        {{ end }}
-      </div>
+      <div class="intro-card__who">
+        <div class="intro-card__head">
+          <h1 class="intro-card__name">
+            {{ $me.name.display }}
+            {{ with $me.name.alternate }}<span class="intro-card__alt" lang="zh">{{ . }}</span>{{ end }}
+          </h1>
+          {{ with $me.links }}
+            <div class="intro-card__links">
+              {{ range . }}
+                <a href="{{ .url | safeURL }}" {{ if not (hasPrefix .url "mailto:") }}target="_blank" rel="noopener"{{ end }} aria-label="{{ .label | default .icon }}" title="{{ .label }}">{{ partial "icon.html" .icon }}</a>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
 
-      {{ with $me.role }}<p class="intro-card__role">{{ . }}</p>{{ end }}
-      <p class="intro-card__meta">
-        {{ range $me.affiliations }}
-          <span class="intro-card__aff">{{ if .url }}<a href="{{ .url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</span>
-        {{ end }}
-      </p>
+        {{ with $me.role }}<p class="intro-card__role">{{ . }}</p>{{ end }}
+        <p class="intro-card__meta">
+          {{ range $me.affiliations }}
+            <span class="intro-card__aff">{{ if .url }}<a href="{{ .url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</span>
+          {{ end }}
+        </p>
+      </div>
       {{ with $me.bio }}<div class="intro-card__bio">{{ . | $.RenderString (dict "display" "block") }}</div>{{ end }}
     </div>
 
