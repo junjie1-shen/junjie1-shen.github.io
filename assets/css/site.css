@@ -166,7 +166,7 @@
 }
 .intro-card__bio {
   margin-top: 1rem;
-  font-size: 1.0625rem;
+  font-size: 1rem; /* four lines beside the portrait on a wide screen */
   line-height: 1.7;
   color: var(--site-ink);
 }

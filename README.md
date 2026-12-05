@@ -52,6 +52,12 @@ show its number by themselves.
     assets/js/foil-*.js       the model: coefficients (generated), model, interface
     tools/                    scripts that made the generated files and pictures
 
+## The typeface
+
+Noto Serif, served from the site itself: the font files are in `static/fonts/` (with their
+licence, `OFL.txt`) and are declared at the top of `assets/css/base.css`. No font is loaded
+from another site.
+
 ## The colours
 
 The swatches are variables at the top of `assets/css/base.css`, with the night colours right

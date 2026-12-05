@@ -4,6 +4,46 @@
  * styles in foil-predictor.css.
  */
 
+/* ── Typeface ────────────────────────────────────────────────────────────────────────────
+   Noto Serif for everything, served from the site itself (static/fonts/, licence OFL.txt
+   beside the files), so that it looks the same on every device and loads where Google's font
+   service does not. Its figures are all of one height, which is why it replaced Georgia.
+   One variable file per script and style: weights 400 to 700; Latin and Greek (the Greek for
+   the symbols of the model). Other characters, the Chinese name among them, come from the
+   system's fonts. */
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/noto-serif-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/noto-serif-latin-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/noto-serif-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/noto-serif-greek-italic.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
 /* ── Colours and type ────────────────────────────────────────────────────────────────────
    The "sea salt coral" swatches, used as given: mist #F7FAFC, light blue #A7C7E7,
    sky #CFEAF6, coral #F4A7AE, peach #FBD9C9, slate blue #5878A6, seafoam #A6D0C6,
@@ -23,10 +63,10 @@
 
   --site-radius: 1rem; /* one corner radius for every card-like box and the menu bar */
 
-  /* Georgia for everything: it is on Windows, macOS and iOS, so the page looks the same there
-     without loading a font; elsewhere the system's serif stands in. */
-  --font-heading: Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-body: Georgia, Cambria, 'Times New Roman', Times, serif;
+  /* Noto Serif (the @font-face rules above); Georgia and the system's serif only until it has
+     loaded. */
+  --font-heading: 'Noto Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-body: 'Noto Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
 
   --page-bg: #f7fafc;
   --page-fg: #111827;
