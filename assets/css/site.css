@@ -60,37 +60,37 @@
 
 /* ── Introduction ────────────────────────────────────────────────────────────────────────
    Portrait with a drawing of where I am from under it; name, role, affiliations and bio; the
-   research interests in a column on the right. On a wide screen the card is two rows: the
-   portrait level with the name, role and affiliations, the drawing level with the bio, and the
-   interests beside both, spread from top to bottom. On medium screens the interests move under
-   the text; on a phone everything is stacked and centred. */
+   research interests in a column on the right. On a wide screen the three columns start and
+   end level: the portrait level with the top of the name, the place under the drawing level with
+   the last line of the bio, the drawing close under the portrait, the interests spread from top
+   to bottom; the text keeps its own spacing. On medium screens the interests move under the
+   text; on a phone everything is stacked and centred. */
 .intro-card {
-  --intro-photo: 10.625rem; /* wide: from the top of the name to the last affiliation's foot */
+  /* wide: the portrait, sized so that with the drawing under it the column is as tall as the
+     name, role, affiliations and bio beside it */
+  --intro-photo: 13.4375rem;
   max-width: 80rem;
   margin: 0 auto;
   padding: 0 2rem;
   display: grid;
-  /* The interests column is just wide enough for the longest tag on one line; that leaves the
-     text column wide enough for the bio to take three lines, as tall as the drawing with the
-     place under it, so that the drawing stands as close under the portrait as the bio under the
-     affiliations. */
+  /* The interests column is just wide enough for the longest tag on one line. */
   grid-template-columns: var(--intro-photo) minmax(0, 1fr) 18rem;
-  grid-template-areas:
-    "photo who side"
-    "from  bio side";
   column-gap: 2rem;
   row-gap: 1.25rem;
   align-items: start;
   text-align: left;
 }
-/* Wide: the frames of the portrait and of the text step aside, so that their parts sit in the
-   card's grid themselves. */
-.intro-card__photo,
-.intro-card__body {
-  display: contents;
+/* Wide: portrait at the top, the drawing with the place at the foot, as tall as the text beside. */
+.intro-card__photo {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: var(--intro-photo);
+  margin: 0;
 }
 .intro-card__avatar {
-  grid-area: photo;
   display: block;
   width: var(--intro-photo);
   height: var(--intro-photo);
@@ -105,11 +105,8 @@
   border-color: rgb(255 255 255 / 0.15);
 }
 /* Under the portrait: the drawing (layouts/_partials/hongkou.html), then the place close under
-   it, centred, both in the blue of the role. On a wide screen the place is level with the last
-   line of the bio. */
+   it, centred, both in the blue of the role. */
 .intro-card__from {
-  grid-area: from;
-  align-self: end;
   margin: 0;
 }
 .intro-card__drawing {
@@ -137,7 +134,6 @@
   min-width: 0;
 }
 .intro-card__who {
-  grid-area: who;
   min-width: 0;
 }
 /* Name row: the name, the name in Chinese, then the link icons on the same bottom line. */
@@ -148,14 +144,14 @@
   gap: 0.5rem 0.75rem;
 }
 .intro-card__name {
-  font-size: 3.25rem;
+  font-size: 3rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--site-ink);
 }
 .intro-card__alt {
   margin-left: 0.75rem;
-  font-size: 1.75rem;
+  font-size: 1.625rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -179,18 +175,18 @@
   height: 1.375rem;
 }
 .intro-card__role {
-  margin-top: 0.6rem;
-  font-size: 1.0625rem;
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--site-slate);
 }
 /* Wide: each affiliation on a line of its own. */
 .intro-card__meta {
-  margin-top: 0.15rem;
+  margin-top: 0.5rem;
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   color: rgb(15 23 42 / 0.7);
 }
 .intro-card__aff {
@@ -208,8 +204,7 @@
   text-decoration-color: currentColor;
 }
 .intro-card__bio {
-  grid-area: bio;
-  align-self: end;
+  margin-top: 1.25rem;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--site-ink);
@@ -218,7 +213,6 @@
   margin-top: 0.75rem;
 }
 .intro-card__side {
-  grid-area: side;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -294,6 +288,7 @@
   /* Beside both the text and the interests under it, so that its height opens no gap between them. */
   .intro-card__photo {
     display: block;
+    align-self: start;
     grid-row: 1 / span 2;
     width: min-content;
     margin: 0;
@@ -313,6 +308,15 @@
   }
   .intro-card__alt {
     font-size: 1.375rem;
+  }
+  .intro-card__role {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+  }
+  .intro-card__meta {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
   /* The lab on a line of its own, then the department and the university. */
   .intro-card__aff {
@@ -353,6 +357,18 @@
   .intro-card__photo,
   .intro-card__body {
     display: contents;
+  }
+  .intro-card__avatar {
+    grid-area: photo;
+  }
+  .intro-card__who {
+    grid-area: who;
+  }
+  .intro-card__bio {
+    grid-area: bio;
+  }
+  .intro-card__from {
+    grid-area: from;
   }
   .intro-card__from {
     width: 12rem;
